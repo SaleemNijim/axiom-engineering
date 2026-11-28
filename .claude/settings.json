@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(./CODE_REPO/.env)",
+      "Read(./CODE_REPO/.env.*)",
+      "Read(./CODE_REPO/**/.env)",
+      "Read(./CODE_REPO/**/.env.*)",
+      "Read(./CODE_REPO/**/secrets/**)",
+      "Edit(./SOURCE-ARCHIVE/**)",
+      "Write(./SOURCE-ARCHIVE/**)",
+      "Edit(./DOCS_ROOT/99-ARCHIVE/**)",
+      "Write(./DOCS_ROOT/99-ARCHIVE/**)",
+      "Read(./.env*)",
+      "Read(./**/.env*)",
+      "Read(./**/secrets/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./**/*private-key*)",
+      "Edit(./.env*)",
+      "Edit(./**/.env*)",
+      "Edit(./**/secrets/**)",
+      "Edit(./**/*.pem)",
+      "Edit(./**/*.key)",
+      "Edit(./**/*private-key*)",
+      "Write(./.env*)",
+      "Write(./**/.env*)",
+      "Write(./**/secrets/**)",
+      "Write(./**/*.pem)",
+      "Write(./**/*.key)",
+      "Write(./**/*private-key*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(supabase db push *)",
+      "Bash(vercel deploy *)",
+      "Bash(gh pr merge *)",
+      "Bash(pnpm run deploy *)",
+      "Bash(npm run deploy *)",
+      "Edit(./DOCS_ROOT/**)",
+      "Write(./DOCS_ROOT/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/guard-destructive-commands.cjs"
+            ],
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

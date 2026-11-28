@@ -1,0 +1,13 @@
+# UI Prototype Brief
+
+## مرجع الواجهة
+
+لم يُعثر على الملف `Axiom_Ui.html` ضمن حزمة الملفات الحالية. إذا أُضيف لاحقًا، يُحفظ في `99-ARCHIVE/Axiom_Ui.html` ويُحدَّث هذا المرجع.
+
+## برومبت Replit
+
+TODO: يُستكمل هذا القسم يدويًا.
+
+## لوحة SuperAdmin
+
+مواصفة شاشات لوحة الإدارة في [`SuperAdmin-Panel-Spec.md`](SuperAdmin-Panel-Spec.md) (تتبع حالة ADR-032: `PROPOSED`).

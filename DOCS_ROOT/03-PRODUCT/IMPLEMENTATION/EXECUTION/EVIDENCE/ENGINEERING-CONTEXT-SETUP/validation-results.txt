@@ -1,0 +1,25 @@
+$ node scripts/axiom-card.mjs validate
+PASS: 87 unique cards; serial positions 1-87.
+Prompt words: 136,829; smallest: M13-G (614); largest: M6-P4 (2299).
+$ node scripts/axiom-card.test.mjs
+PASS: 87-card validation, byte-identical SHA-256 extraction, manifest freshness lock, path traversal rejection and unknown-card rejection.
+$ node scripts/axiom-state.mjs validate
+PASS: state valid; 1 event(s); current card M0-P1 (READY_FOR_OWNER_AUTHORIZATION).
+$ node scripts/axiom-state.test.mjs
+PASS: rejects DONE without evidence; validates a completed-card state with no active WIP card; restores the original state.
+$ node .claude/hooks/guard-destructive-commands.test.cjs
+PASS: 12 command cases + malformed-payload fail-closed case
+$ node scripts/axiom-graphify-corpus.mjs --refresh --dry-run
+DRY RUN: 6 allowlisted files, 76,547 bytes.
+  DOCS_ROOT/README.md (10871 bytes)
+  DOCS_ROOT/_meta/OWNER-DECISIONS.md (6303 bytes)
+  DOCS_ROOT/00-CORE/ADR-INDEX.md (4905 bytes)
+  DOCS_ROOT/01-OPERATIONS/Day-0-Bootstrap-Runbook.md (42685 bytes)
+  DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/README.md (5413 bytes)
+  PROMPTS/M0-P1.md (6370 bytes; extracted M0-P1)
+$ Node syntax checks
+PASS: all scripts/*.mjs and .claude/hooks/*.cjs parse.
+$ JSON parse checks
+PASS: settings, card manifest and execution state JSON parse.
+$ Active Markdown relative-link audit
+PASS: 102 relative links checked; 0 missing/out-of-workspace.

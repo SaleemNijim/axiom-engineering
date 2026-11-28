@@ -1,0 +1,104 @@
+# Axiom Discussion-to-Source Reconciliation Register
+
+**Version:** 2026-11-10  
+**Purpose:** Map the owner/engineering discussion (2026-11-08 through 2026-11-10) to the existing Axiom source documents, execution prompts, and outstanding formal decisions. This register prevents chat decisions from silently changing an accepted architecture or expanding the MVP.
+
+## 1. Authority and use
+
+This is a **Category 2 metadata/reconciliation record**, not an ADR and not a replacement for any accepted Axiom source. Apply `DOCS_ROOT/_meta/STRUCTURAL-RULES.md`:
+
+- `00-CORE/Engineering-Document-v5.md`, all accepted ADRs, and `99-ARCHIVE/` remain frozen (Category 1).
+- `MVP-Roadmap.md`, `Testing-Strategy.md`, and `Day-0-Bootstrap-Runbook.md` remain unchanged (Category 3).
+- This register, the root `README.md`, and other metadata/navigation files may be updated with a dated backup (Category 2).
+- A discussion preference that conflicts with a frozen/operational source remains a **proposed change** until the owner resolves the relevant DR and the source amendment/ADR is formally accepted.
+
+Read this register together with `BUILD-PROMPTS-FINAL.md` and `ENGINEERING-DISCUSSION-ADDENDUM-2026-11.md`. M0-P1 copies open DRs and resolved source-backed records into `CODE_REPO/docs/owner-decisions/OWNER-DECISIONS.md`. It must not invent a resolution.
+
+### Status vocabulary
+
+| Status | Meaning | Execution behavior |
+|---|---|---|
+| `SOURCE-BACKED` | Already determined by the current accepted source set. | Do not re-ask or reopen it. |
+| `COMPATIBLE OPERATING RULE` | Adds a delivery/testing procedure without changing accepted product/architecture scope. | May be used in execution prompts. |
+| `PENDING DR` | Discussion preference conflicts with or adds detail to an accepted source. | Dependent work stays `BLOCKED` until formal resolution and source amendment. |
+| `DEFERRED` | Outside the current Personal Plan MVP or not yet needed. | Do not implement or scaffold unless the Roadmap/ADR activates it. |
+
+## 2. Source-backed outcomes and prior reconciliation
+
+| ID | Topic | Current result | Evidence / instruction |
+|---|---|---|---|
+| `R-01` | Repository topology | **SOURCE-BACKED.** One repository, `apps/web`, `apps/admin`, and the shared modules package; two separately deployable Next.js applications; modular monolith, not microservices. | Accepted ADR-032 D1 option (ب), ADR-032 §11, ADR-INDEX and MVP review report. Do not reopen the route-group alternative. Workspace tooling alone remains under DR-02. |
+| `R-02` | ADR-023…ADR-030 / pre-freeze closure | **SOURCE-BACKED.** Their binding outcomes are recorded as recovered/verified and reflected in current v5, Roadmap, Testing, ADR-032/033 and metadata. The packaged archived file is a provenance note, not the full recovered addendum. | `KNOWN-GAPS.md` §1–2/§4 and `ADR-INDEX.md`. Do not claim ADR-023…ADR-030 are absent or block current work solely because the original stand-alone file is not bundled. ADR-013 remains dormant and outside MVP; restore its full detail only before any future activation. |
+| `DR-13` | Universal `deleted_at` vs append-only/versioned rows | **RESOLVED BY SOURCE.** The nullable column is a schema invariant; it does not authorize mutation. Source-defined append-only and immutable/version behavior remains binding. | The existing resolution in `BUILD-PROMPTS-FINAL.md` §9.2 is authoritative for execution. |
+
+### Narrowed `DR-01`
+
+`DR-01` is **not** about ADR-023…ADR-030 or the original pre-freeze addendum. It is limited to the exact closed vocabulary values not enumerated in the packaged source set:
+
+- `style_profiles.tone`, `complexity_level`, `preferred_question_types`, `structural_patterns` (Roadmap M5);
+- `candidate_preferences.parameter_key` and `parameter_value` (Engineering Document v5 §38.3).
+
+Do not invent enum values. ADR-013's standalone text is missing from this workspace but its capability remains dormant; it is not an MVP blocker.
+
+## 3. Compatible operating decisions already integrated into execution guidance
+
+These choices do not, by themselves, amend the accepted product architecture:
+
+1. **Delivery workflow:** small vertical capabilities; Kanban states `Backlog → Ready → In Progress → Code Review → Independent QA → Owner Approval → Done`, with `Rework` and `Blocked`; WIP limit one major implementation card; card-level acceptance criteria and evidence.
+2. **Independent QA:** separate QA role/session and read-only implementation access; security tests use real restricted database roles, not `postgres`/BYPASSRLS; QA independently executes tests and inspects catalogs, permissions, RLS and architecture boundaries. A subagent name alone does not create independent credentials or authority.
+3. **Done evidence:** immutable commit SHA, changed-file list, source traceability, actual CI/test output, QA identity, migration/environment identifiers, applicable failure/concurrency/security evidence, limitations and owner approval. No secrets, signed URLs or unnecessary academic content in evidence.
+4. **Claude Code configuration:** concise root `CODE_REPO/CLAUDE.md`; path-scoped `.claude/rules/` for meaningful module/technical paths; `.claude/skills/` for repeatable workflows; `.claude/agents/` for reviewer/QA/security roles; project settings/permissions/hooks; CI and repository protections as final merge authority. Do not add `CLAUDE.md` to every nested folder by default. Create module-specific rules for the six approved domains (`courses`, `exams`, `ai-pipeline`, `instructor-intelligence`, `billing`, `tenants`) only after the real repository paths are established.
+5. **Environments:** local Supabase/Docker plus separate hosted Staging and Production projects. Credentials, region, provider, queue, migration and package-manager choices remain subject to the existing owner/tooling decision register.
+6. **Application boundary:** Supabase is initial managed infrastructure; Axiom business rules remain in Axiom modules. Keep Supabase-specific types behind infrastructure adapters where useful. Do not introduce NestJS or microservices for the MVP.
+7. **Background processing principles:** separate material-processing and exam-generation jobs; treat delivery as at-least-once; application job row is business source of truth and queue is delivery; idempotency, Outbox, checkpointing, bounded retries, lease epoch/fencing and durable finalization; never hold a DB transaction open across an external AI request; acknowledge only after durable commit. Exact queue/lease/state/schema choices still require the existing source/DR checks.
+8. **AI security principle:** uploaded/extracted/retrieved/model-derived content is untrusted evidence, never authority. Generation should have no tools, database access, application secrets or unrelated tenant data. Deterministic validation and safe rendering remain required; classifiers are supplementary, not the security boundary.
+
+These compatible execution rules are detailed in `ENGINEERING-DISCUSSION-ADDENDUM-2026-11.md` and the global operating contract in `BUILD-PROMPTS-FINAL.md`.
+
+## 4. Pending discussion decisions and exact source conflicts
+
+| DR | Owner's discussion preference | Current source / conflict | Source documents that would need amendment after approval | Current execution rule |
+|---|---|---|---|---|
+| `DR-14` Worker privilege boundary | Replace or refine the existing Service Role discovery path with dedicated discovery/claim roles, narrowly owned `SECURITY DEFINER` functions, transaction-bound tenant/job context, job-scoped RLS and lease fencing. | ADR-024 has a closed two-entry Isolation Bypass Registry and the current `queue-consumer` Type-1 Service Role exception. The proposed role/function design is not accepted yet. | ADR-024/Isolation Bypass Registry; Engineering Document v5 §4.4/§8; M3 Roadmap and worker sequence; Testing Strategy security tests; ADR-INDEX after acceptance. | Preserve the current closed registry and source-defined `queue-consumer` restriction. No new DB role/function/exception until a security ADR is accepted. |
+| `DR-15` Upload ingress | Prefer direct signed upload to a private quarantine path, followed by server-side validation/AV and promotion. | Current M3 source requires Magic Bytes and AV before any storage write; direct upload writes to storage before scanning. | Sequence-Diagrams §16.1; Engineering Document v5 §8.3/§18; M3 Roadmap; Testing Strategy upload/AV tests; ADR-INDEX if formal ADR is created. | Do not implement direct signed upload to storage until the quarantine/scan/promotion sequence is formally approved. Private storage, server-generated path, Magic Bytes, size/page limits, AV and idempotency remain mandatory. |
+| `DR-16` Initial document scope/lifecycle | First release: text-based PDF; defer OCR and the full Arabic quality module; distinguish scanned, blank, diagram, broken-text and corrupt pages; allow only a small skipped-page share; reject scan-heavy/Arabic-heavy input with clear reasons; distinguish content rejection from retryable technical failure. | Roadmap M3/M4 currently includes PDF, Word and PowerPoint extraction and Tesseract fallback. Existing material states/error codes may not represent the proposed rejected/partial coverage model. | Engineering Document v5 §8.3/§18; Roadmap M3/M4; Sequence-Diagrams §16.1; Testing Strategy M3/M4 tests; Terminology for approved states/codes. | Preserve source-supported formats and behavior until formal narrowing is accepted. The suggested 10% scan/Arabic threshold and reason-code/state vocabulary are provisional; do not hard-code them. OCR/Arabic remain deferred only after source reconciliation. |
+| `DR-17` Requested-scope coverage | Resolve chapters from verified PDF outline/TOC or professor-selected pages; 100% coverage proceeds; 80–99% requires explicit confirmation of the narrower effective scope; below 80% blocks before job/quota/provider call; never silently switch chapters. | Current source does not define these coverage bands or the full request/effective-scope contract. TOC/page-label resolution needs verified mapping. | Roadmap M4/M6; Sequence-Diagrams generation flow; Engineering Document v5 citation/source contracts; Testing Strategy scope/citation tests; Terminology if new terms are accepted. | Thresholds remain provisional. Chapter boundaries may not be guessed by an LLM. Ambiguous mapping blocks or requires professor confirmation. No job/reservation/AI call before the gate passes. |
+| `DR-18` Extraction quality/evidence | Typed blocks (`PROSE`, `CODE`, `TABLE`, `MATH`); states `verified`/`suspect`/`unverified`; scoped `usableFor`; vetoes over diagnostic score; raw and normalized text, page/block/bounding-box provenance; citation integrity separate from support; independent accuracy benchmark and false-accept metrics. | Existing source schema and M4/M6 retrieval/citation contracts do not yet define this complete typed evidence model. | Engineering Document v5 §5/§6/§8; Roadmap M4/M6; Sequence-Diagrams; Testing Strategy AI/extraction/citation cases; Terminology. | Do not implement a generic evidence framework or expose unverified blocks to generation. Exact schema, per-type checks and allowed v1 evidence types remain pending. Missing ToUnicode/private-use is diagnostic, not automatic page rejection. |
+| `DR-19` Partial generation/recovery | Per-question slots, preserve valid results, partial job outcome, targeted regeneration, bounded retries, durable provider-call/checkpoint records, fenced finalization and explicit unknown provider outcomes. | Current M6 describes a batch-oriented flow and atomic persistence; new per-slot states and provider-ledger semantics need reconciliation with `question_versions`, `prompt_history` and `ai_usage`. | Engineering Document v5 generation/question lifecycle; Roadmap M6; Sequence-Diagrams §16.3; Testing Strategy idempotency/AI regression; Terminology. | Keep current M6 states and atomic flow until approved. The 8-valid/2-invalid behavior and states are proposed, not permission to add new enums/tables. |
+| `DR-20` Quota accounting | One credit per valid generated question; bounded included regeneration of failed/system-invalid slots; release unused reservation if no usable output is produced. | Current M6-P2 reserves one unit per generation request. This is a direct commercial/accounting conflict. | ADR-033 or a new accounting ADR; Engineering Document v5 usage/plan sections; Roadmap M6; Sequence-Diagrams; Testing Strategy quota/concurrency; Terminology. | Preserve request-based quota exactly as current source specifies until the owner approves a new accounting ADR. Provider expenditure remains separate from professor entitlement and subscription/payment accounting. |
+
+## 5. Other choices explicitly kept out of the MVP
+
+- Team Workspace, shared organizational pools, member caps, invitations and multi-member administration: deferred; Personal Organization remains the active Personal Plan model.
+- NestJS backend extraction and microservices: not introduced now; reconsider only for measured operational need and a new architecture decision.
+- OCR, scanned-page transcription and full Arabic quality support: deferred pending DR-16 and a measured benchmark.
+- Formula/table-dependent question generation from blocks without a validated type-specific evidence procedure: not permitted in the first release.
+- A comprehensive cross-agent prompt-injection persistence/incident subsystem: not added now. Keep the agreed boundary principle—model-derived text is untrusted and provenance follows it when a future downstream AI consumer is introduced—but revisit detailed lifecycle controls only when required by an approved feature.
+
+## 6. File-by-file reconciliation map
+
+| File / area | Current status | Required treatment |
+|---|---|---|
+| `00-CORE/Engineering-Document-v5.md` | Frozen, Category 1 | No direct edit. After relevant DR/ADR approval, make only the exact accepted amendment through the formal change process. |
+| Accepted ADRs, including ADR-024/032/033 | Frozen, Category 1 | No direct edit. DR-14/15/20 may require a new ADR or formal amendment; do not revise existing accepted text in place. |
+| `03-PRODUCT/MVP-Roadmap.md` | Operational, Category 3 | No direct edit now. DR-15/16/17/19/20 will identify exact M3/M4/M6 changes after approval. |
+| `02-TESTING/Testing-Strategy.md` | Operational, Category 3 | No direct edit now. After DR-14/16/17/18/19/20 approval, add corresponding restricted-role, extraction, scope, partial-generation and quota tests through the accepted update process. |
+| `00-CORE/appendices/Sequence-Diagrams.md` | Frozen architectural appendix | No direct edit now. Reconcile upload, worker claim, material readiness, scope validation, generation partial outcome and quota settlement only after relevant DR decisions. |
+| `01-OPERATIONS/Day-0-Bootstrap-Runbook.md` | Operational, Category 3 | No direct edit now. Update only after owner decisions about local/staging/prod setup, worker/database roles and provider/tooling are accepted. |
+| `00-CORE/ADR-INDEX.md` | Category 2 navigation | Update only when a new ADR is accepted; do not add pending DRs as accepted ADRs. |
+| `DOCS_ROOT/README.md` | Category 2 navigation | Add this reconciliation register as a navigation link; preserve source-of-truth links. A dated backup is retained. |
+| `DOCS_ROOT/_meta/KNOWN-GAPS.md` | Category 2 metadata | No content change is needed for this reconciliation: it already records the recovered/verified pre-freeze closure and ADR-013 gap. |
+| `BUILD-PROMPTS-FINAL.md` | Execution manual | Read this register and the discussion addendum before every implementation/verification prompt. M0-P1 must create the owner decision file with DR-01…DR-20 as currently listed, R-01/R-02/DR-13 as resolved, and no invented answers. |
+| `ENGINEERING-DISCUSSION-ADDENDUM-2026-11.md` | Execution addendum | Detailed compatible guidance and pending conflicts. It never overrides frozen/operational source requirements. |
+| `START-HERE-AR.md` | Workspace entry point | Must direct the owner/agent to this register before M0-P1 and state that unresolved DRs block dependent work. |
+
+## 7. Execution order for reconciliation
+
+1. Read the frozen sources and this register; do not amend source documents in this pass.
+2. M0-P1 copies open DRs and resolved source-backed records into `OWNER-DECISIONS.md`.
+3. The owner resolves DRs with explicit values/policies or approves a new ADR/amendment.
+4. For each accepted resolution, update the relevant source and its tests/sequence/terminology/navigation in the order required by `STRUCTURAL-RULES.md`, with a before-change backup for editable files.
+5. Update the affected execution prompts and traceability matrix only after the source amendment is accepted.
+6. Re-run the source-to-prompt audit, link audit, code-fence audit, prompt serial-order audit and source immutability checks.
+
+**Current boundary:** This reconciliation updates navigation and execution controls only. It does not claim that DR-14…DR-20 have been approved, that any application code exists, or that M3/M4/M6 source requirements have changed.

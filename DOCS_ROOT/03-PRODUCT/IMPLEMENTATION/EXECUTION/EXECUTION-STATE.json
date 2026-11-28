@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "project": "Axiom",
+  "state": "NOT_STARTED",
+  "currentCard": "M0-P1",
+  "currentCardStatus": "READY_FOR_OWNER_AUTHORIZATION",
+  "lastCompletedCard": null,
+  "lastCommitSha": null,
+  "nextAuthorizedCard": null,
+  "ownerAuthorization": "No application implementation is authorized by this engineering-context setup task; owner must explicitly start M0-P1.",
+  "openBlockers": [
+    "DR-02 tooling selections remain owner decisions; only decisions directly required by M0-P2 block that card."
+  ],
+  "updatedAt": "2026-11-13"
+}

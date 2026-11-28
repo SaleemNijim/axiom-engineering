@@ -1,0 +1,10 @@
+| المصطلح | المعنى في Axiom |
+| --- | --- |
+| Edit Observation | سجل لما تغير بين نسختين ولماذا |
+| Evidence | أدلة متراكمة تدعم تفضيلاً |
+| Candidate Preference | تفضيل محتمل لم يُفعّل بعد |
+| Active Preference | تفضيل مسموح لسياق التوليد |
+| Before/After Pair | المسودة الأصلية والنسخة المعدلة |
+| DPO Dataset | مجموعة أزواج يمكن استخدامها لاحقاً في preference optimization |
+| Critic | نموذج يراجع مسودة ويقترح تحسينات |
+| Human-in-the-loop | الإنسان يبقى نقطة القرار في الحالات الحساسة |

@@ -1,0 +1,80 @@
+# Axiom — خريطة الوثائق
+
+## البنية
+
+| المجلد | الغرض | الجمهور |
+|---|---|---|
+| `00-CORE/` | المرجع الثابت: الوثيقة الهندسية، فهرس ADRs، الملاحق التفصيلية | الجميع |
+| `01-OPERATIONS/` | الإقلاع والتشغيل والاستعادة | أنت، وقت التشغيل |
+| `02-TESTING/` | خطة الاختبار والتقييم | أنت، عند كتابة اختبار |
+| `03-PRODUCT/` | خطة التنفيذ ومؤشرات النجاح | أنت، عند التخطيط |
+| `04-DESIGN/` | واجهة المستخدم و UX | Replit، المصمم |
+| `05-GLOSSARY/` | المصطلحات التنفيذية | الجميع |
+| `99-ARCHIVE/` | الأرشيف: مقترحات، نسخ تاريخية، سجلات | للرجوع التاريخي فقط |
+| `_meta/` | البيانات الوصفية: قواعد البنية، سلامة الملفات، الفجوات | للصيانة |
+
+## من أين أبدأ؟
+
+- **جديد على المشروع؟** → [`00-CORE/Engineering-Document-v5.md`](00-CORE/Engineering-Document-v5.md)
+- **تبحث عن قرار ADR؟** → [`00-CORE/ADR-INDEX.md`](00-CORE/ADR-INDEX.md)
+- **تريد تشغيل النظام؟** → [`01-OPERATIONS/Day-0-Bootstrap-Runbook.md`](01-OPERATIONS/Day-0-Bootstrap-Runbook.md)
+- **تكتب اختباراً؟** → [`02-TESTING/Testing-Strategy.md`](02-TESTING/Testing-Strategy.md)
+- **تبني ميزة؟** → [`03-PRODUCT/MVP-Roadmap.md`](03-PRODUCT/MVP-Roadmap.md)
+- **تصمّم شاشة؟** → [`04-DESIGN/UI-Prototype-Brief.md`](04-DESIGN/UI-Prototype-Brief.md)
+- **تصمّم لوحة الإدارة؟** → [`04-DESIGN/SuperAdmin-Panel-Spec.md`](04-DESIGN/SuperAdmin-Panel-Spec.md)، ثم راجع [`ADR-032`](00-CORE/appendices/ADR-032-SuperAdmin-Panel.md) و[`ADR-033`](00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md)
+- **تبحث عن مصطلح؟** → [`05-GLOSSARY/Terminology.md`](05-GLOSSARY/Terminology.md)
+- **تراجع تغييرات هذه الجولة؟** → [`_meta/MVP-REVIEW-REPORT.md`](_meta/MVP-REVIEW-REPORT.md)
+
+## جدول مصدر الحقيقة
+
+كل معلومة لها **مصدر واحد** — لا تكرار.
+
+| المعلومة | المصدر الرسمي |
+|---|---|
+| المعمارية الكاملة | `00-CORE/Engineering-Document-v5.md` |
+| تسلسل العمليات (تفصيلي) | `00-CORE/appendices/Sequence-Diagrams.md` |
+| قائمة ADRs وحالتها | `00-CORE/ADR-INDEX.md` |
+| تعلّم تفضيلات الأستاذ | `00-CORE/Engineering-Document-v5.md` §38 |
+| تصنيف القدرات (Active / Dormant / Future / Rejected) | `00-CORE/Engineering-Document-v5.md` §28.2 |
+| محرك ذكاء الأستاذ | `00-CORE/Engineering-Document-v5.md` §29 |
+| خطة التنفيذ (M0–M14) | `03-PRODUCT/MVP-Roadmap.md` |
+| اختبارات تعلّم التفضيلات | `02-TESTING/Testing-Strategy.md` §22.11 |
+| الإقلاع الأولي | `01-OPERATIONS/Day-0-Bootstrap-Runbook.md` |
+| المصطلحات | `05-GLOSSARY/Terminology.md` |
+| لوحة SuperAdmin (قرار معماري معتمد وبوابة تنفيذ أمنية) | `00-CORE/appendices/ADR-032-SuperAdmin-Panel.md` |
+| حدود لوحة SuperAdmin في MVP ودلالات الحساب المالي (قرار مكمّل معتمد) | `00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md` |
+| لوحة SuperAdmin (الشاشات والتجربة ضمن MVP) | `04-DESIGN/SuperAdmin-Panel-Spec.md` |
+| حدود MVP ودلالات الإيراد/كلفة AI وضوابط دورة الإيصال | `00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md` |
+
+## حالة ADR-031
+
+- **الحالة:** `ACCEPTED` (اعتُمد في أكتوبر ٢٠٢٦).
+- **المرجع الرسمي:** `00-CORE/Engineering-Document-v5.md` §38.13.
+- **النطاق الحالي:** الـMVP يلتقط أدلة التعديل (`Capture Only`)؛ لا استهلاك للتفضيلات في توليد الأسئلة قبل قرار مرحلة لاحقة مستند إلى بيانات حقيقية.
+- **البنود المفتوحة:** `00-CORE/Engineering-Document-v5.md` §38.12.
+
+## حالة ADR-032 وADR-033
+
+- **ADR-032:** `ACCEPTED` بتاريخ 2026-10-11، مع بوابة تنفيذ أمنية صريحة. القرار لا يسمح بإضافة استثناء Service Role أو تجاوز RLS.
+- **ADR-033:** `ACCEPTED` بتاريخ 2026-10-11، وهو ملزم لنطاق الـMVP ودلالات الأرقام المالية ودورة الإيصال.
+- **المرجع:** [`ADR-032`](00-CORE/appendices/ADR-032-SuperAdmin-Panel.md) و[`ADR-033`](00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md).
+- **حدود التنفيذ:** مسار القراءة العابر للمؤسسات أصبح مسموحاً فقط وفق سجل ADR-024 المغلق (صلاحيتا Ops منفصلتان، مؤسسة داخلية Singleton، والجداول الثلاثة المحددة). لا يُفتح الدفع الحقيقي في Production قبل حسم قيم ADR-033 §6 ونجاح اختبارات القبول. يسمح الاعتماد ببناء نموذج UX تجريبي أو تنفيذ مسار البيانات ضمن هذه الحدود.
+
+## قواعد استخدام هذه الحزمة
+
+القواعد الكاملة موثَّقة في [`_meta/STRUCTURAL-RULES.md`](_meta/STRUCTURAL-RULES.md). فيما يلي ملخص تنفيذي:
+
+1. **`00-CORE` مجمَّد** — لا يُعدَّل أي محتوى معماري إلا بـ ADR جديد.
+2. **`99-ARCHIVE` للرجوع التاريخي** — ليس مصدر حقيقة فعّال.
+3. **كل معلومة لها مصدر واحد** — لا تكرار بين الملفات.
+4. **قبل أي حذف أو استبدال لملف ملاحي:** انقل المحتوى غير الملاحي إلى مكانه الصحيح أولاً، ثم احفظ نسخة احتياطية، ثم نفّذ.
+
+## سلامة الملفات
+
+- بصمات SHA-256 للملفات الأصلية: `_meta/SOURCE-FILES.sha256`.
+- النسخ الاحتياطية للنسخ السابقة من الملفات الملاحية: `_meta/backups/`.
+- سجل التغييرات البنيوية: `_meta/STRUCTURAL-CHANGES.md`.
+
+## الفجوات المعروفة
+
+ملفات مذكورة في الوثائق الأصلية لكنها غير موجودة في الحزمة الحالية (مثل `Addendum-ADR-013`، `Addendum-Pre-Freeze-Closure`): موثَّقة في [`_meta/KNOWN-GAPS.md`](_meta/KNOWN-GAPS.md).

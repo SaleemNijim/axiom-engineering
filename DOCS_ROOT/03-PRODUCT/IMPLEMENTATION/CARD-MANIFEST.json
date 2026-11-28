@@ -1,0 +1,2542 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-13T21:55:36.408Z",
+  "sourceOfTruth": "Active Markdown prompt files under DOCS_ROOT/03-PRODUCT/IMPLEMENTATION",
+  "expectedCardCount": 87,
+  "validation": {
+    "count": 87,
+    "serialRange": "1-87"
+  },
+  "cards": [
+    {
+      "id": "M0-P1",
+      "title": "Owner prerequisites and decision checkpoint (no product code)",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 27,
+      "endLine": 83,
+      "serialStep": 1,
+      "serialTotal": 87,
+      "words": 911,
+      "sha256": "11d956917826c7548abc09d3b01349bf82c121d145105c1eb8843c51e4991a4c",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Pre-flight checklist: every external prerequisite owned before deployment",
+          "Source": "RB §32.0",
+          "Prompt ID": "M0-P1",
+          "Prerequisites": "none",
+          "Verification": "Evidence table reviewed by owner",
+          "Completion evidence (to be supplied in the report)": "Pre-flight status table with owner evidence",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Open decisions recorded instead of guessed (sources, tooling, values)",
+          "Source": "README rules; ADR-033 §6; KG",
+          "Prompt ID": "M0-P1",
+          "Prerequisites": "none",
+          "Verification": "Inspection of decision file",
+          "Completion evidence (to be supplied in the report)": "OWNER-DECISIONS.md",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M0-P2",
+      "title": "Repository skeleton, module folders and CI scaffold",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 83,
+      "endLine": 158,
+      "serialStep": 2,
+      "serialTotal": 87,
+      "words": 2016,
+      "sha256": "30452133bf5cbc0ffd43c0c3b99f80213160dc8357adeea49fc74ddb8f4a1214",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Modular-monolith skeleton: shared modules package with empty module folders consumed by apps/web and apps/admin",
+          "Source": "RM M0 §4; ED §4.1, §26; A32 §2 D1",
+          "Prompt ID": "M0-P2",
+          "Prerequisites": "M0-P1 (and recorded owner resolutions for DR-02 items: package manager/monorepo tooling, test runner)",
+          "Verification": "Folder-tree check; CI",
+          "Completion evidence (to be supplied in the report)": "Tree listing; CI run",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[SA hook] Repository structure apps/web + apps/admin + shared package; admin CI checks 1–2",
+          "Source": "A32 §2 D1, §8, §11 M0",
+          "Prompt ID": "M0-P2",
+          "Prerequisites": "M0-P1 (and recorded owner resolutions for DR-02 items: package manager/monorepo tooling, test runner)",
+          "Verification": "Temporary-violation CI test",
+          "Completion evidence (to be supplied in the report)": "CI failure/green logs",
+          "Status": "Covered (layout and shared module path fixed by ADR-032 D1; only workspace tooling comes from DR-02)"
+        }
+      ]
+    },
+    {
+      "id": "M0-P3",
+      "title": "Environments, services and secrets provisioning scripts and runbook",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 158,
+      "endLine": 237,
+      "serialStep": 3,
+      "serialTotal": 87,
+      "words": 2030,
+      "sha256": "5e5342331e0aba3f85ab8c9667d7138b945c810390c0ae192806a659741ff2c3",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Three separate environments with separate Supabase projects",
+          "Source": "RM M0 §7; ED §26; RB §32.1.3",
+          "Prompt ID": "M0-P3",
+          "Prerequisites": "M0-P1, M0-P2; owner-held credentials for each external service",
+          "Verification": "Scripts + owner evidence",
+          "Completion evidence (to be supplied in the report)": "Per-environment verification output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Region chosen deliberately; pgvector and pg_cron enabled",
+          "Source": "RM M0 §3, §7; RB §32.1.1–2",
+          "Prompt ID": "M0-P3",
+          "Prerequisites": "M0-P1, M0-P2; owner-held credentials for each external service",
+          "Verification": "Extension queries",
+          "Completion evidence (to be supplied in the report)": "Query output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "All secrets per environment, never frontend-reachable",
+          "Source": "RM M0 §7; RB §32.1 table; ED §8.2",
+          "Prompt ID": "M0-P3",
+          "Prerequisites": "M0-P1, M0-P2; owner-held credentials for each external service",
+          "Verification": "Name-only verification; bundle scan",
+          "Completion evidence (to be supplied in the report)": "Script output; CI log",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[SA hook] Second Vercel project for admin; Cloudflare Access",
+          "Source": "A32 §11 M0; A33 §1.1",
+          "Prompt ID": "M0-P3",
+          "Prerequisites": "M0-P1, M0-P2; owner-held credentials for each external service",
+          "Verification": "Configuration evidence",
+          "Completion evidence (to be supplied in the report)": "Owner evidence / note",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M0-P4",
+      "title": "Connectivity verification and Staging health check",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 237,
+      "endLine": 308,
+      "serialStep": 4,
+      "serialTotal": 87,
+      "words": 1327,
+      "sha256": "742eb7b67544a85f9a11fa9d66cc6fc79d5602461eeccd8f7305ac5f0a9398ff",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Staging deploy responds to a health check",
+          "Source": "RM M0 §8",
+          "Prompt ID": "M0-P4",
+          "Prerequisites": "M0-P3",
+          "Verification": "HTTP check",
+          "Completion evidence (to be supplied in the report)": "curl output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Secret retrieval smoke test per environment",
+          "Source": "RM M0 §8",
+          "Prompt ID": "M0-P4",
+          "Prerequisites": "M0-P3",
+          "Verification": "Script",
+          "Completion evidence (to be supplied in the report)": "Script output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "AV-scan service reachability",
+          "Source": "RM M0 §8; RB §32.0",
+          "Prompt ID": "M0-P4",
+          "Prerequisites": "M0-P3",
+          "Verification": "EICAR test",
+          "Completion evidence (to be supplied in the report)": "Script output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "One test call each to primary and fallback AI providers",
+          "Source": "RM M0 §6",
+          "Prompt ID": "M0-P4",
+          "Prerequisites": "M0-P3",
+          "Verification": "Script",
+          "Completion evidence (to be supplied in the report)": "Status/latency output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M0-P5",
+      "title": "Claude Code project instruction, skills, agents and enforcement setup",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 308,
+      "endLine": 414,
+      "serialStep": 5,
+      "serialTotal": 87,
+      "words": 1571,
+      "sha256": "2bcfaf89731c692d833e415acfbf83d9b440785e1c68aa57af994ad6a87d98bb",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Claude Code operating system: root instructions, path-scoped module rules, Skills, Subagents, project permissions/hooks, independent QA workflow",
+          "Source": "Current Claude Code official docs; accepted ED §§4.1, 14.3 and 26; owner-approved Engineering Finalization decisions (2026-11-13)",
+          "Prompt ID": "M0-P5",
+          "Prerequisites": "M0-P1, M0-P2, M0-P4",
+          "Verification": "CLI/config validation; rule-loading and permission smoke tests; QA read-only check",
+          "Completion evidence (to be supplied in the report)": "CLI/docs baseline, loaded context output, hook/permission results, file tree",
+          "Status": "Covered when verified; otherwise BLOCKED with exact environment/doc issue"
+        }
+      ]
+    },
+    {
+      "id": "M0-G",
+      "title": "M0 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M0-Environment-Infrastructure-Bootstrap.md",
+      "startLine": 414,
+      "endLine": 471,
+      "serialStep": 6,
+      "serialTotal": 87,
+      "words": 1113,
+      "sha256": "976a23a14d5c25177b6ab413e082ac1f634e0a555a765a778c3034c239adaa48",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M1-P1",
+      "title": "Migration pipeline, RLS test harness and RLS CI gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M1-Database-RLS-Foundation.md",
+      "startLine": 26,
+      "endLine": 99,
+      "serialStep": 7,
+      "serialTotal": 87,
+      "words": 1947,
+      "sha256": "580f6ae96f4117f21684bc5ea64eb0ea27147ede61cbc630cb270e7035b130e6",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "CI fitness function rejecting migrations lacking matching RLS",
+          "Source": "RM M1 §7; ED §8.1",
+          "Prompt ID": "M1-P1",
+          "Prerequisites": "M0 gate passed; DR-02 resolutions for migration tool and test runner",
+          "Verification": "Throwaway unprotected-table test",
+          "Completion evidence (to be supplied in the report)": "CI failure log",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Nullable `deleted_at` column on every table; append-only/immutable write restrictions separately tested",
+          "Source": "ED §5.1; ADR-032 §2 D2 rule 3",
+          "Prompt ID": "M1-P1; append-only tests in the table-owning prompt",
+          "Prerequisites": "M0 gate passed; DR-02 resolutions for migration tool and test runner",
+          "Verification": "Catalog check plus attempted UPDATE/DELETE tests on append-only/immutable tables",
+          "Completion evidence (to be supplied in the report)": "Query and CI test output",
+          "Status": "Covered (universal column invariant; no mutation exception)"
+        },
+        {
+          "Requirement": "Isolation Bypass Registry opened with zero entries",
+          "Source": "RM M1 §7; RB; ED §8.1",
+          "Prompt ID": "M1-P1",
+          "Prerequisites": "M0 gate passed; DR-02 resolutions for migration tool and test runner",
+          "Verification": "Document inspection",
+          "Completion evidence (to be supplied in the report)": "File",
+          "Status": "Covered (ADR-024 registry reflected in v5/KNOWN-GAPS; R-02)"
+        }
+      ]
+    },
+    {
+      "id": "M1-P2",
+      "title": "Identity, RBAC catalog and organization tables with RLS and seeds",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M1-Database-RLS-Foundation.md",
+      "startLine": 99,
+      "endLine": 173,
+      "serialStep": 8,
+      "serialTotal": 87,
+      "words": 1669,
+      "sha256": "69e1ea21e95f984318dee39e232088551e3db7639a71247cf9ee968bbe8ee390",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "organizations/users/memberships + RLS; is_internal_ops partial unique index reserved",
+          "Source": "RM M1 §3",
+          "Prompt ID": "M1-P2",
+          "Prerequisites": "M1-P1",
+          "Verification": "RLS tests; index test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "roles/permissions/membership_permissions seeded catalog + default Owner role + RLS",
+          "Source": "RM M1 §3; RB §32.3",
+          "Prompt ID": "M1-P2",
+          "Prerequisites": "M1-P1",
+          "Verification": "Seed + RLS tests",
+          "Completion evidence (to be supplied in the report)": "Query + test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M1-P3",
+      "title": "Audit log, idempotency, outbox and usage-limit tables",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M1-Database-RLS-Foundation.md",
+      "startLine": 173,
+      "endLine": 244,
+      "serialStep": 9,
+      "serialTotal": 87,
+      "words": 1547,
+      "sha256": "8d7944f02286227f06be21ddce71107ddcd305f56bbab465b787b460f5fa1fa0",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "audit_logs partitioned monthly + RLS",
+          "Source": "RM M1 §3; ED §5.3",
+          "Prompt ID": "M1-P3",
+          "Prerequisites": "M1-P2",
+          "Verification": "RLS + partition tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "idempotency_keys with request_hash + RLS",
+          "Source": "RM M1 §3; TS ADR-018",
+          "Prompt ID": "M1-P3",
+          "Prerequisites": "M1-P2",
+          "Verification": "RLS test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "outbox_events + RLS",
+          "Source": "RM M1 §3",
+          "Prompt ID": "M1-P3",
+          "Prerequisites": "M1-P2",
+          "Verification": "RLS test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "usage_limits(used, reserved, limit, period) + RLS",
+          "Source": "RM M1 §3; SQ §16.3",
+          "Prompt ID": "M1-P3",
+          "Prerequisites": "M1-P2",
+          "Verification": "RLS + SQL test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M1-P4",
+      "title": "[SA hook] New permission key and admin cost-ledger projection table",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M1-Database-RLS-Foundation.md",
+      "startLine": 244,
+      "endLine": 319,
+      "serialStep": 10,
+      "serialTotal": 87,
+      "words": 2091,
+      "sha256": "51fd8fb902689745600971ff3f57c6145d2a7a8d2c8851375c331e69bf679023",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "[SA hook] seed analytics.view_cross_org only; no finance/config keys",
+          "Source": "A33 §1.2, §4; A32 §3, §11 M1",
+          "Prompt ID": "M1-P4",
+          "Prerequisites": "M1-P2, M1-P3; owner resolution of DR-04 for any read policy",
+          "Verification": "Catalog test",
+          "Completion evidence (to be supplied in the report)": "Query output",
+          "Status": "Covered (interpretation of ADR-033 §4 recorded in DR-03/04 context)"
+        },
+        {
+          "Requirement": "[SA hook] admin_cost_ledger insert-only, append-only, unique source_event_id, no free text",
+          "Source": "A32 §2 D2, §4.1, §8; A33 §4",
+          "Prompt ID": "M1-P4",
+          "Prerequisites": "M1-P2, M1-P3; owner resolution of DR-04 for any read policy",
+          "Verification": "RLS tests; allow-list check",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Ops cross-org read of admin_* (analytics.view_cross_org)",
+          "Source": "A32 §9; A33 §4, §8.3",
+          "Prompt ID": "M1-P4",
+          "Prerequisites": "M1-P2, M1-P3; owner resolution of DR-04 for any read policy",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED: DR-04"
+        }
+      ]
+    },
+    {
+      "id": "M1-G",
+      "title": "M1 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M1-Database-RLS-Foundation.md",
+      "startLine": 319,
+      "endLine": 376,
+      "serialStep": 11,
+      "serialTotal": 87,
+      "words": 1367,
+      "sha256": "a0ecb970fe5c64d6a81e66f26de53bbfe765056f9ccc4327e00d5494c7a1a383",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M2-P1",
+      "title": "Auth wiring and automatic Personal Organization creation",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M2-Identity-Auth-Personal-Organization.md",
+      "startLine": 20,
+      "endLine": 95,
+      "serialStep": 12,
+      "serialTotal": 87,
+      "words": 2020,
+      "sha256": "67cd419dc303c122c875201fa09b8e4a6debb616d30070deb060c041e38cedb7",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Supabase Auth email/password wired",
+          "Source": "RM M2 §4",
+          "Prompt ID": "M2-P1",
+          "Prerequisites": "M1 gate passed",
+          "Verification": "Sign-up/in test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "First login creates Personal Organization + Owner membership",
+          "Source": "RM M2 §4; ED §28.3; RB §32.5",
+          "Prompt ID": "M2-P1",
+          "Prerequisites": "M1 gate passed",
+          "Verification": "DB assertion; idempotency test",
+          "Completion evidence (to be supplied in the report)": "Query + test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "OrganizationCreated reaches stub consumers; audit row",
+          "Source": "RM M2 §7, §8; ED §17",
+          "Prompt ID": "M2-P1",
+          "Prerequisites": "M1 gate passed",
+          "Verification": "Event test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[SA hook] email-confirmation state available",
+          "Source": "A32 §11 M2",
+          "Prompt ID": "M2-P1",
+          "Prerequisites": "M1 gate passed",
+          "Verification": "Session inspection",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (funnel projection excluded by A33 §1.2)"
+        }
+      ]
+    },
+    {
+      "id": "M2-P2",
+      "title": "Action-level RBAC middleware skeleton",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M2-Identity-Auth-Personal-Organization.md",
+      "startLine": 95,
+      "endLine": 160,
+      "serialStep": 13,
+      "serialTotal": 87,
+      "words": 1582,
+      "sha256": "c2815a1106b7f3753bee2d334a5908d1dbbdeaa09da0a0d276fea0a63f8568e9",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "RBAC middleware skeleton: action-level authorization separate from RLS",
+          "Source": "RM M2 §4; ED §8.1",
+          "Prompt ID": "M2-P2",
+          "Prerequisites": "M2-P1",
+          "Verification": "Allow/deny tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M2-P3",
+      "title": "Sign-in page and empty authenticated dashboard shell",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M2-Identity-Auth-Personal-Organization.md",
+      "startLine": 160,
+      "endLine": 223,
+      "serialStep": 14,
+      "serialTotal": 87,
+      "words": 1324,
+      "sha256": "14cdbaa6e7178ebcc2974b843ac28e75744d65e5f9658ce9f78ecc44816bc501",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Sign-in page; empty authenticated dashboard shell",
+          "Source": "RM M2 §5, §10",
+          "Prompt ID": "M2-P3",
+          "Prerequisites": "M2-P1, M2-P2",
+          "Verification": "E2E test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M2-G",
+      "title": "M2 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M2-Identity-Auth-Personal-Organization.md",
+      "startLine": 223,
+      "endLine": 276,
+      "serialStep": 15,
+      "serialTotal": 87,
+      "words": 1118,
+      "sha256": "7fdc5f89a290dd9e6dd43f22c1133fb6dc795a5b8358ad1c6a786da5183ea2c3",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M3-P1",
+      "title": "Course and material tables, specialties seed, RLS",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 24,
+      "endLine": 93,
+      "serialStep": 16,
+      "serialTotal": 87,
+      "words": 1620,
+      "sha256": "31237409e8043a43c4cd7f1fbfe99cd5b4f9a1ca49af6bc719d3bd0a85791e79",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "courses (specialty_code default) + specialties single row; course_materials, storage_metadata, background_jobs + RLS",
+          "Source": "RM M3 §3",
+          "Prompt ID": "M3-P1",
+          "Prerequisites": "M2 gate passed",
+          "Verification": "RLS + seed tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M3-P2",
+      "title": "Upload validation gate: Magic Bytes, limits and antivirus",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 93,
+      "endLine": 163,
+      "serialStep": 17,
+      "serialTotal": 87,
+      "words": 1353,
+      "sha256": "0190a5f3a5217e92f7b647f2a82f4f764fdece98e711554ac1b4ac727ed28ea6",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Magic Bytes, size/page limits, AV scan before any storage write; 422 on rejection",
+          "Source": "RM M3 §4, §7, §8",
+          "Prompt ID": "M3-P2",
+          "Prerequisites": "M3-P1; DR-02 antivirus-service resolution",
+          "Verification": "Rejection tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M3-P3",
+      "title": "POST /courses and POST /materials with idempotency, storage, transaction and outbox",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 163,
+      "endLine": 239,
+      "serialStep": 18,
+      "serialTotal": 87,
+      "words": 1925,
+      "sha256": "60e9262d9c548ad3c09f899f288b7ecddadcc03bad782b62c32ca12131253a56",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "POST /courses",
+          "Source": "RM M3 §4",
+          "Prompt ID": "M3-P3",
+          "Prerequisites": "M3-P1, M3-P2, M2-P2",
+          "Verification": "API test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "POST /materials full §16.1 sequence with Idempotency-Key and transactional Outbox + pg_cron relay",
+          "Source": "RM M3 §4; SQ §16.1",
+          "Prompt ID": "M3-P3",
+          "Prerequisites": "M3-P1, M3-P2, M2-P2",
+          "Verification": "Idempotency, rejection and relay tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Duplicate Idempotency-Key → same materialId; conflict → 422",
+          "Source": "RM M3 §8; TS ADR-018",
+          "Prompt ID": "M3-P3",
+          "Prerequisites": "M3-P1, M3-P2, M2-P2",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M3-P4",
+      "title": "Background worker, queue-consumer and the first Isolation Bypass Registry entry",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 239,
+      "endLine": 314,
+      "serialStep": 19,
+      "serialTotal": 87,
+      "words": 1984,
+      "sha256": "a8cae32a6e4ef817551e543ae53988b27545c76a01515ba31b7cf1caa618a8af",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Background Worker + queue-consumer as sole Service-Role file; registry entry #1",
+          "Source": "RM M3 §4, §7; ED §4.4",
+          "Prompt ID": "M3-P4",
+          "Prerequisites": "M3-P3; DR-02 Worker-host resolution; R-02 source coverage; DR-14 security-model decision",
+          "Verification": "CI scan; worker tests",
+          "Completion evidence (to be supplied in the report)": "Scan + test output",
+          "Status": "Closed by ADR-035; retain the existing ADR-024 Type-1 exception only."
+        },
+        {
+          "Requirement": "CI Service-Role scan (incl. /admin/* and apps/admin)",
+          "Source": "RM M3 §8; A32 §8",
+          "Prompt ID": "M3-P4",
+          "Prerequisites": "M3-P3; DR-02 Worker-host resolution; R-02 source coverage; DR-14 security-model decision",
+          "Verification": "CI negative test",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M3-P5",
+      "title": "Course creation form and upload widget",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 314,
+      "endLine": 385,
+      "serialStep": 20,
+      "serialTotal": 87,
+      "words": 1691,
+      "sha256": "c55e9dceeb92e8ba2daaa7d4429cd30cac4a6c26574629ebda01aebf4bf6e86c",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Course creation form; upload widget with progress and explicit rejection messaging",
+          "Source": "RM M3 §5",
+          "Prompt ID": "M3-P5",
+          "Prerequisites": "M3-P3",
+          "Verification": "E2E tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M3-G",
+      "title": "M3 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M3-Course-Material-Upload.md",
+      "startLine": 385,
+      "endLine": 444,
+      "serialStep": 21,
+      "serialTotal": 87,
+      "words": 1231,
+      "sha256": "462c49f98d4afcc72faf013f92650c0483176ae767d095135ade44cdad7e4c3a",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M4-P1",
+      "title": "AI Provider Gateway (embedding and generation) and embeddings table",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 25,
+      "endLine": 99,
+      "serialStep": 22,
+      "serialTotal": 87,
+      "words": 1798,
+      "sha256": "0f1f59cc9edc44330b7501600a107454dd22556b5c5e1e6ef35a06688e941ae0",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "AI Provider Gateway wrapping Claude + fallback; embedding calls through the same Gateway",
+          "Source": "RM M4 §4; ED §6.2",
+          "Prompt ID": "M4-P1",
+          "Prerequisites": "M3 gate; DR-02 embedding model/provider and fallback provider resolutions",
+          "Verification": "Failover tests; static import check",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "embeddings table with embedding_model_version and content_hash + RLS, per-course index",
+          "Source": "RM M4 §3; ED §5.3, §6.6",
+          "Prompt ID": "M4-P1",
+          "Prerequisites": "M3 gate; DR-02 embedding model/provider and fallback provider resolutions",
+          "Verification": "RLS tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M4-P2",
+      "title": "Extractor and Chunker with page/paragraph preservation",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 99,
+      "endLine": 166,
+      "serialStep": 23,
+      "serialTotal": 87,
+      "words": 1559,
+      "sha256": "b38b40c8a0e342c0098f47d2e64e71dcfc2699970789c953673132f985abc255",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Extractor (mammoth, PDF lib, PPTX XML, Tesseract) and paragraph/heading-aware Chunker with page/paragraph numbers",
+          "Source": "RM M4 §4; ED §4.3",
+          "Prompt ID": "M4-P2",
+          "Prerequisites": "M4-P1; DR-02 PDF-library resolution",
+          "Verification": "Fixture tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M4-P3",
+      "title": "Embedding job: dedup, retries, atomic commit and failure path",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 166,
+      "endLine": 241,
+      "serialStep": 24,
+      "serialTotal": 87,
+      "words": 1917,
+      "sha256": "5b1d6fb1d34a475eae8cf1a32c0f88f175c26fb6a46fe9c9a77a6c33f957d22f",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Atomic transaction: embeddings + status ready + job succeeded; content-hash dedup; 3 retries; failure path + notification",
+          "Source": "RM M4 §4, §8; SQ §16.1",
+          "Prompt ID": "M4-P3",
+          "Prerequisites": "M4-P1, M4-P2, M3-P4",
+          "Verification": "E2E and failure tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Extracted content treated as data, never in system channel",
+          "Source": "RM M4 §7; ED §8.3",
+          "Prompt ID": "M4-P3",
+          "Prerequisites": "M4-P1, M4-P2, M3-P4",
+          "Verification": "Payload recorder test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M4-P4",
+      "title": "[SA hook] Model pricing, cost recording and AIUsageRecorded event",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 241,
+      "endLine": 318,
+      "serialStep": 25,
+      "serialTotal": 87,
+      "words": 2216,
+      "sha256": "c4367535e3ec0233d008935bb8c8ba64000c969b23b51ee8a4420e6fb1fb3906",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "[SA hook] ai_model_pricing seeded from documented prices; cost snapshot at call time; every attempt recorded",
+          "Source": "A32 §2 D5, §11 M4; A33 §2.2",
+          "Prompt ID": "M4-P4",
+          "Prerequisites": "M4-P1, M1-P4, M3-P4; DR-04/DR-05 awareness",
+          "Verification": "Snapshot and failure-attempt tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (embedding/cache prices not documented → BLOCKED where absent)"
+        },
+        {
+          "Requirement": "[SA hook] AIUsageRecorded via Outbox; trusted handler idempotent; DLQ + alert",
+          "Source": "A32 §5.1; A33 §4, §5",
+          "Prompt ID": "M4-P4",
+          "Prerequisites": "M4-P1, M1-P4, M3-P4; DR-04/DR-05 awareness",
+          "Verification": "Redelivery + DLQ tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (DR-04 identity question)"
+        },
+        {
+          "Requirement": "ai_usage cost columns in M4",
+          "Source": "A32 §11 M4",
+          "Prompt ID": "M4-P4",
+          "Prerequisites": "M4-P1, M1-P4, M3-P4; DR-04/DR-05 awareness",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED: DR-05 (roadmap creates ai_usage in M6)"
+        }
+      ]
+    },
+    {
+      "id": "M4-P5",
+      "title": "Materials Library read/query contract and workspace UI",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 318,
+      "endLine": 388,
+      "serialStep": 26,
+      "serialTotal": 87,
+      "words": 1643,
+      "sha256": "2ded8afbeab164953fd3785f8ed4a51d3ebf527477edd64c2ef6d23cb9a40ea1",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Material status indicator with re-upload on failure",
+          "Source": "RM M4 §5",
+          "Prompt ID": "M4-P5",
+          "Prerequisites": "M4-P3",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M4-G",
+      "title": "M4 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M4-AI-Gateway-Embedding.md",
+      "startLine": 388,
+      "endLine": 454,
+      "serialStep": 27,
+      "serialTotal": 87,
+      "words": 1491,
+      "sha256": "e3848e41e3efc928044f9d2aec35ce77c3d6ad3a9f5deada3d8841def106cf67",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "MAT-VS-G",
+      "title": "M3–M4 integrated material vertical-slice acceptance gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/INTEGRATION/MAT-VS-G-Material-Vertical-Slice.md",
+      "startLine": 1,
+      "endLine": 53,
+      "serialStep": 28,
+      "serialTotal": 87,
+      "words": 744,
+      "sha256": "6ffc7637107c81ff079010e998716265a5a3d775a73ee05df5af8349f728eb93",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M5-P1",
+      "title": "Engine module, closed-schema style_profiles and Course Management read interface",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M5-Instructor-Intelligence-Style-Profile.md",
+      "startLine": 22,
+      "endLine": 91,
+      "serialStep": 29,
+      "serialTotal": 87,
+      "words": 1787,
+      "sha256": "ba7004bf3035c78b0bc158a6866ce27cf76ebd5e22b14b7421706f2747647a6a",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "style_profiles closed enum/numeric schema + one bounded free_text_note, versioned, RLS",
+          "Source": "RM M5 §3; ED §14.4",
+          "Prompt ID": "M5-P1",
+          "Prerequisites": "M4 gate passed",
+          "Verification": "Schema + RLS tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (enum vocabularies per owner — DR-01/02)"
+        },
+        {
+          "Requirement": "Engine module structure; contract with explicit NotImplementedCapabilityError",
+          "Source": "RM M5 §4; ED §29.3, §29.7",
+          "Prompt ID": "M5-P1",
+          "Prerequisites": "M4 gate passed",
+          "Verification": "Contract tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Course Management read interface (no raw cross-module SQL)",
+          "Source": "RM M5 §3–§4; ED §14.3",
+          "Prompt ID": "M5-P1",
+          "Prerequisites": "M4 gate passed",
+          "Verification": "Static check",
+          "Completion evidence (to be supplied in the report)": "Check output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M5-P2",
+      "title": "buildStyleProfile and POST /style-profiles with failover and Zod validation",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M5-Instructor-Intelligence-Style-Profile.md",
+      "startLine": 91,
+      "endLine": 163,
+      "serialStep": 30,
+      "serialTotal": 87,
+      "words": 1901,
+      "sha256": "d99f9c270d2927babbb550e8119340ec1f0c7ad5c5b8b58c4d040a207990a7f6",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "POST /style-profiles with Idempotency-Key, background_jobs, 2 retries + failover, Zod validation",
+          "Source": "RM M5 §4; SQ §16.2",
+          "Prompt ID": "M5-P2",
+          "Prerequisites": "M5-P1, M4-P1",
+          "Verification": "Failover/idempotency tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Versioned save (no overwrite) + StyleProfileBuilt",
+          "Source": "ED §14.4, §17",
+          "Prompt ID": "M5-P2",
+          "Prerequisites": "M5-P1, M4-P1",
+          "Verification": "Version test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M5-P3",
+      "title": "Stored prompt-injection defense and free_text_note exclusion contract",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M5-Instructor-Intelligence-Style-Profile.md",
+      "startLine": 163,
+      "endLine": 227,
+      "serialStep": 31,
+      "serialTotal": 87,
+      "words": 1611,
+      "sha256": "1731b7d73db23e49e87d1e144a1bf84720ac7c4a2473c71673913d9db406dae3",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Consumption-time injection-pattern check (defense in depth)",
+          "Source": "RM M5 §7; ED §8.3",
+          "Prompt ID": "M5-P3",
+          "Prerequisites": "M5-P2",
+          "Verification": "Unit + adversarial tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by Roadmap M5 §7 and Engineering Document §8.3 (R-02)"
+        },
+        {
+          "Requirement": "Contract test: free_text_note never in any Gateway payload",
+          "Source": "RM M5 §4, §8",
+          "Prompt ID": "M5-P3",
+          "Prerequisites": "M5-P2",
+          "Verification": "CI contract test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M5-P4",
+      "title": "Build Style Profile action and read-only structured display",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M5-Instructor-Intelligence-Style-Profile.md",
+      "startLine": 227,
+      "endLine": 291,
+      "serialStep": 32,
+      "serialTotal": 87,
+      "words": 1298,
+      "sha256": "443178ba66a54af33cc977d591083b9fda148184f8bfb0baf4826fc8aaa6d89e",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "'Build Style Profile' action; read-only display of structured fields",
+          "Source": "RM M5 §5",
+          "Prompt ID": "M5-P4",
+          "Prerequisites": "M5-P2, M5-P3",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M5-G",
+      "title": "M5 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M5-Instructor-Intelligence-Style-Profile.md",
+      "startLine": 291,
+      "endLine": 345,
+      "serialStep": 33,
+      "serialTotal": 87,
+      "words": 1291,
+      "sha256": "5fa18c776e951de70d96c5bb9c7ffa35c12bb83ce28d40e7a260d57e6ac7eb5b",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M6-P1",
+      "title": "Generation schema: questions, versions, history, usage and templates",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 29,
+      "endLine": 100,
+      "serialStep": 34,
+      "serialTotal": 87,
+      "words": 1724,
+      "sha256": "9fda8992f9e4c44d77ccfce1ae7a406e7d7f6dd7d17f4100a3883af939fdfed8",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "generated_questions (version, nullable bloom_level, style_profile_version FK), question_banks, prompt_history, ai_usage + RLS",
+          "Source": "RM M6 §3; ED §5.2; A32 §4.2",
+          "Prompt ID": "M6-P1",
+          "Prerequisites": "M5 gate passed; DR-05 awareness",
+          "Verification": "RLS tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (DR-05 noted)"
+        },
+        {
+          "Requirement": "exam_templates at minimum scope; question_versions; background_jobs.style_profile_version_pinned",
+          "Source": "RM M6 §3",
+          "Prompt ID": "M6-P1",
+          "Prerequisites": "M5 gate passed; DR-05 awareness",
+          "Verification": "Schema tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M6-P2",
+      "title": "POST /exams/generate: idempotency and per-question quota reservation",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 100,
+      "endLine": 178,
+      "serialStep": 35,
+      "serialTotal": 87,
+      "words": 2008,
+      "sha256": "a4acd76c7ae503f6c34041bfb3a8e13cdd822b85ecfaaa3005d3ecef68d9f616",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Atomic reserve closing the usage-limit race (single SQL statement)",
+          "Source": "RM M6 §4, §8; SQ §16.3",
+          "Prompt ID": "M6-P2",
+          "Prerequisites": "M6-P1, M2-P2, M1-P3",
+          "Verification": "Concurrency test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Idempotency-Key conflict → 422",
+          "Source": "RM M6 §8; TS ADR-018",
+          "Prompt ID": "M6-P2",
+          "Prerequisites": "M6-P1, M2-P2, M1-P3",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "'Active subscription required' gating",
+          "Source": "A32 §0; TS §22.6",
+          "Prompt ID": "M6-P2",
+          "Prerequisites": "M6-P1, M2-P2, M1-P3",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED: DR-08 (placement undefined)"
+        }
+      ]
+    },
+    {
+      "id": "M6-P3",
+      "title": "Engine signals: scoreCitationConfidence and suggestDifficulty",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 178,
+      "endLine": 241,
+      "serialStep": 36,
+      "serialTotal": 87,
+      "words": 1387,
+      "sha256": "484ad4bc4d698b1c45372d8507b630ef43c659c2ee84b1bf16052de59b6a7273",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "scoreCitationConfidence and suggestDifficulty as Engine signals 2 and 3",
+          "Source": "RM M6 §6; ED §29.3",
+          "Prompt ID": "M6-P3",
+          "Prerequisites": "M5-P1",
+          "Verification": "Contract/stability tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (threshold values: BLOCKED until owner/calibration)"
+        }
+      ]
+    },
+    {
+      "id": "M6-P4",
+      "title": "Generation worker: verified evidence, per-question outcomes and partial success",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 241,
+      "endLine": 324,
+      "serialStep": 37,
+      "serialTotal": 87,
+      "words": 2299,
+      "sha256": "c736fe3957397e5039ed6b3ba27f81a21e1b18d48bdec58848533dd4e949399f",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Single getStyleProfile call; version pinned for the batch (ADR-028)",
+          "Source": "RM M6 §4, §7, §8",
+          "Prompt ID": "M6-P4",
+          "Prerequisites": "M6-P2, M6-P3 (signals) for the per-question loop, M4-P3, M5-P3",
+          "Verification": "Spy + rebuild-during-generation test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by Roadmap M6 and Engineering Document version-pinning requirements (R-02)"
+        },
+        {
+          "Requirement": "Per-question loop with partial-failure isolation; low-confidence flag; no auto-approval",
+          "Source": "RM M6 §4, §7; ED §4.6, §6.4",
+          "Prompt ID": "M6-P4",
+          "Prerequisites": "M6-P2, M6-P3 (signals) for the per-question loop, M4-P3, M5-P3",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Idempotent per-question persistence/finalization incl. question_versions v1, AIUsage, PromptHistory and per-slot reserved→used/release",
+          "Source": "ADR-040/041; RM M6 §4; SQ §16.3 as amended",
+          "Prompt ID": "M6-P4",
+          "Prerequisites": "M6-P2, M6-P3 (signals), M4-P3, M5-P3",
+          "Verification": "Fault-injection/recovery tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "ExamGenerationCompleted published",
+          "Source": "RM M6 §4; ED §17",
+          "Prompt ID": "M6-P4",
+          "Prerequisites": "M6-P2, M6-P3 (signals) for the per-question loop, M4-P3, M5-P3",
+          "Verification": "Event test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M6-P5",
+      "title": "Generation request form and results view",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 324,
+      "endLine": 395,
+      "serialStep": 38,
+      "serialTotal": 87,
+      "words": 1537,
+      "sha256": "967940c383ac79545b64ec65cd9c300417292094f767de3e1fe8b2271efbadbd",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Generation request form; results view with tiers, difficulty and manual-review flag",
+          "Source": "RM M6 §5",
+          "Prompt ID": "M6-P5",
+          "Prerequisites": "M6-P2, M6-P4",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M6-G",
+      "title": "M6 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M6-Exam-Generation.md",
+      "startLine": 395,
+      "endLine": 451,
+      "serialStep": 39,
+      "serialTotal": 87,
+      "words": 1220,
+      "sha256": "51b2d6ec9f891bc7fcd6aef49869b90499b8e5e2db647adf9350167e2a8633f1",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M7-P1",
+      "title": "edit_observations table and review endpoints with locking and atomic capture",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M7-Review-Approval-Optimistic-Locking.md",
+      "startLine": 18,
+      "endLine": 92,
+      "serialStep": 40,
+      "serialTotal": 87,
+      "words": 2080,
+      "sha256": "3de18e73babc906c72bb7df9562cf8eb4153bc67f2b372552db6b85f7df4862d",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "PATCH/approve: RBAC → optimistic lock (409) → transition validity → atomic update + question_versions",
+          "Source": "RM M7 §4, §8; SQ §16.4",
+          "Prompt ID": "M7-P1",
+          "Prerequisites": "M6 gate passed; M2-P2",
+          "Verification": "Concurrency, state and authorization tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[ADR-031] edit_observations + RLS same commit; atomic insert with outbox QuestionEdited; no AI call",
+          "Source": "RM M7 §3, §4, §8; ED §38.3–38.4",
+          "Prompt ID": "M7-P1",
+          "Prerequisites": "M6 gate passed; M2-P2",
+          "Verification": "Atomicity, spy and RLS tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "QuestionApproved event reaches Analytics/Engine feedback",
+          "Source": "RM M7 §8; ED §17",
+          "Prompt ID": "M7-P1",
+          "Prerequisites": "M6 gate passed; M2-P2",
+          "Verification": "Event test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M7-P2",
+      "title": "Review UI with version display and conflict handling",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M7-Review-Approval-Optimistic-Locking.md",
+      "startLine": 92,
+      "endLine": 162,
+      "serialStep": 41,
+      "serialTotal": 87,
+      "words": 1482,
+      "sha256": "fc0344acce3ea5829b3e04ff7f5439d610570cc98be92c398b5be618102168f2",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Review UI carrying version; 409 message; approve/reject; no edit_reason field",
+          "Source": "RM M7 §5; ED §38.12",
+          "Prompt ID": "M7-P2",
+          "Prerequisites": "M7-P1",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M7-G",
+      "title": "M7 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M7-Review-Approval-Optimistic-Locking.md",
+      "startLine": 162,
+      "endLine": 217,
+      "serialStep": 42,
+      "serialTotal": 87,
+      "words": 1210,
+      "sha256": "2a0747d23742f5b5a4f4da87ef2db5d6e6ea4d68e77491f8a977fbf7cce34cc7",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M8-P1",
+      "title": "Export endpoint, assertAllApproved invariant, Word/PDF generation and signed URL",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M8-Exam-Finalization-Export.md",
+      "startLine": 19,
+      "endLine": 103,
+      "serialStep": 43,
+      "serialTotal": 87,
+      "words": 2246,
+      "sha256": "8b477bb34dea90aa9525b9f41b3de31d5a5c7000468a85b2aef9451872422d4f",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Domain invariant assertAllApproved + export of Word and PDF",
+          "Source": "RM M8 §4, §8; SQ §16.5",
+          "Prompt ID": "M8-P1",
+          "Prerequisites": "M7 gate; DR-02 export-library resolution",
+          "Verification": "Unit + API tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Signed URL 1-hour expiry enforced; single automatic retry",
+          "Source": "RM M8 §4, §7",
+          "Prompt ID": "M8-P1",
+          "Prerequisites": "M7 gate; DR-02 export-library resolution",
+          "Verification": "Expiry/retry tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "No Idempotency-Key by design; re-request safe",
+          "Source": "RM M8 §8; SQ §16.5",
+          "Prompt ID": "M8-P1",
+          "Prerequisites": "M7 gate; DR-02 export-library resolution",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M8-P2",
+      "title": "Export UI and end-to-end vertical-slice verification on Staging",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M8-Exam-Finalization-Export.md",
+      "startLine": 103,
+      "endLine": 174,
+      "serialStep": 44,
+      "serialTotal": 87,
+      "words": 1520,
+      "sha256": "c8291271008a9b3e0be7a32fd6b99a01085f6ec9b6d7a7bb43b67ec233ad4933",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Export button disabled with explanation until all approved; download link",
+          "Source": "RM M8 §5",
+          "Prompt ID": "M8-P2",
+          "Prerequisites": "M8-P1",
+          "Verification": "UI test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Full vertical slice demonstrable on Staging",
+          "Source": "RM M8 §10",
+          "Prompt ID": "M8-P2",
+          "Prerequisites": "M8-P1",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Run evidence",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M8-G",
+      "title": "M8 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M8-Exam-Finalization-Export.md",
+      "startLine": 174,
+      "endLine": 231,
+      "serialStep": 45,
+      "serialTotal": 87,
+      "words": 1220,
+      "sha256": "33939a4b8ab79cdb4d5bca753123a7dee8955e1f1d9c5a0bf8a5d3849f4902cb",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "XR-1",
+      "title": "Cross-milestone integration and regression after the vertical slice (M0–M8)",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/INTEGRATION/XR-1-Vertical-Slice-Regression.md",
+      "startLine": 5,
+      "endLine": 74,
+      "serialStep": 46,
+      "serialTotal": 87,
+      "words": 1695,
+      "sha256": "0e4d164182a8389530de27a6c194ea1da2153c18ae97972023c6a2dca9acd46b",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "PL-1",
+      "title": "AnalyzeEditObservation worker: deterministic diff and status transitions",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-PL-Preference-Learning.md",
+      "startLine": 23,
+      "endLine": 96,
+      "serialStep": 47,
+      "serialTotal": 87,
+      "words": 1875,
+      "sha256": "ee56cdccb01e435b6574d9c416657f4e099d8cb4fc96f5ab9f84455e0bc7811a",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "AnalyzeEditObservation: deterministic diff, analysis_status, idempotent on final_version_id, retries + DLQ, existing queue-consumer",
+          "Source": "RM PL §3",
+          "Prompt ID": "PL-1",
+          "Prerequisites": "M7 gate passed; M3-P4",
+          "Verification": "Idempotency/failure tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M9-P1",
+      "title": "plans and capability_registry tables, seed and requireCapability middleware",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M9-Capability-Gates.md",
+      "startLine": 19,
+      "endLine": 95,
+      "serialStep": 48,
+      "serialTotal": 87,
+      "words": 1900,
+      "sha256": "fc5a4a19650ad3eff5c02f8889235289ef8d9d71b6ef3944fbef2d7d2699f496",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "plans (single PERSONAL row; grace_period_days; preference_thresholds null) + FK from organizations",
+          "Source": "RM M9 §3; ED §28.4; TS ADR-020",
+          "Prompt ID": "M9-P1",
+          "Prerequisites": "M8 gate passed; DR-11 resolution for capability keys",
+          "Verification": "Schema tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "capability_registry NOT NULL status CHECK no default; seeded rows with correct statuses incl. 4 ADR-031 rows and manual_payment_proof",
+          "Source": "RM M9 §3; ED §38.7; A32 §4.2",
+          "Prompt ID": "M9-P1",
+          "Prerequisites": "M8 gate passed; DR-11 resolution for capability keys",
+          "Verification": "Seed test",
+          "Completion evidence (to be supplied in the report)": "Query output",
+          "Status": "Covered for schema; production seed BLOCKED: DR-11"
+        },
+        {
+          "Requirement": "requireCapability fail-closed (404), no caching, dual check",
+          "Source": "RM M9 §4, §8; ED §28.4",
+          "Prompt ID": "M9-P1",
+          "Prerequisites": "M8 gate passed; DR-11 resolution for capability keys",
+          "Verification": "Failure-mode tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Capability Gate Tests and Capability Absence Check in CI",
+          "Source": "RM M9 §7; ED §28.7",
+          "Prompt ID": "M9-P1",
+          "Prerequisites": "M8 gate passed; DR-11 resolution for capability keys",
+          "Verification": "CI runs",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M9-P2",
+      "title": "Capability gate integration audit across existing routes",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M9-Capability-Gates.md",
+      "startLine": 95,
+      "endLine": 158,
+      "serialStep": 49,
+      "serialTotal": 87,
+      "words": 1243,
+      "sha256": "c5c9dd6c477dca1b6ab5161240d6f92253c1bbb4d4b617cb94fee924735c3021",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "No UI entry point for dormant/future capability (§28.8); 404 across all roles",
+          "Source": "ED §28.8; RM M9 §5, §7",
+          "Prompt ID": "M9-P2",
+          "Prerequisites": "M9-P1",
+          "Verification": "Matrix + scan",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M9-G",
+      "title": "M9 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M9-Capability-Gates.md",
+      "startLine": 158,
+      "endLine": 209,
+      "serialStep": 50,
+      "serialTotal": 87,
+      "words": 995,
+      "sha256": "b28c568bfcb9d5fd7aa42624948a25adda40d1823cba8739c8d817b736863629",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "PL-2",
+      "title": "edit-classification-v1, Gateway classification, aggregation and candidate_preferences",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-PL-Preference-Learning.md",
+      "startLine": 96,
+      "endLine": 170,
+      "serialStep": 51,
+      "serialTotal": 87,
+      "words": 1880,
+      "sha256": "aa960438a83c57d2ecab7dc1d6bc6d4ba2f045cbbd81ae4726eb9a0519010e58",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "edit-classification-v1 registered; classification via Gateway only; aggregation",
+          "Source": "RM PL §3",
+          "Prompt ID": "PL-2",
+          "Prerequisites": "PL-1, M9 gate, M4-P4",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "candidate_preferences + RLS; status candidate only; excluded categories; closed vocabulary",
+          "Source": "RM PL §3; ED §38.3",
+          "Prompt ID": "PL-2",
+          "Prerequisites": "PL-1, M9 gate, M4-P4",
+          "Verification": "Schema + RLS + exclusion tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered for structure; vocabulary values BLOCKED until owner (DR-01/02)"
+        },
+        {
+          "Requirement": "Classification cost recorded with counted_against_limits=false",
+          "Source": "ED §38.12 item 10 (as restated); A32 §4.2",
+          "Prompt ID": "PL-2",
+          "Prerequisites": "PL-1, M9 gate, M4-P4",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "PL-3",
+      "title": "Activation state machine, audit transitions and the dormant getActivePreferences stub",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-PL-Preference-Learning.md",
+      "startLine": 170,
+      "endLine": 238,
+      "serialStep": 52,
+      "serialTotal": 87,
+      "words": 1699,
+      "sha256": "e74d7549315f8b577a1814ded50fd12f2b6f4bdfebeba3bc4e7b566e38c638c2",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Activation state machine with audit_logs on every transition",
+          "Source": "RM PL §3",
+          "Prompt ID": "PL-3",
+          "Prerequisites": "PL-2, M9 gate",
+          "Verification": "Transition tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Thresholds from plans.config.preference_thresholds, no hard-coding; getActivePreferences stub",
+          "Source": "RM PL §3; ED §38.12",
+          "Prompt ID": "PL-3",
+          "Prerequisites": "PL-2, M9 gate",
+          "Verification": "Scan + contract tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (threshold values unspecified by design)"
+        }
+      ]
+    },
+    {
+      "id": "M10-P1",
+      "title": "Billing tables, uniqueness indexes, lifecycle matrix and ops-organization constraints",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M10-Manual-Billing-Ops-Isolation.md",
+      "startLine": 25,
+      "endLine": 98,
+      "serialStep": 53,
+      "serialTotal": 87,
+      "words": 1781,
+      "sha256": "8efe0226b83867b365a89bd84c7b8173050452dc8f49a6cd59392e06c5470cd9",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "subscriptions/payments + ADR-020 statuses + RLS",
+          "Source": "RM M10 §3; TS §22.6",
+          "Prompt ID": "M10-P1",
+          "Prerequisites": "M9 gate passed",
+          "Verification": "RLS + matrix tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Unique partial indexes (organization_id, invoice_ref) and one live subscription per organization",
+          "Source": "RM M10 §3, §8",
+          "Prompt ID": "M10-P1",
+          "Prerequisites": "M9 gate passed",
+          "Verification": "Concurrency tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by Roadmap M10 and pre-freeze rules reflected in current sources (R-02)"
+        },
+        {
+          "Requirement": "is_internal_ops singleton; two separate permissions; DB trigger rejecting non-ops grants",
+          "Source": "RM M10 §3, §8",
+          "Prompt ID": "M10-P1",
+          "Prerequisites": "M9 gate passed",
+          "Verification": "Trigger tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by current source set and closed pre-freeze decisions (R-02)"
+        },
+        {
+          "Requirement": "14-day grace past_due→suspended via pg_cron + SubscriptionSuspended",
+          "Source": "TS ADR-020, §22.6",
+          "Prompt ID": "M10-P1",
+          "Prerequisites": "M9 gate passed",
+          "Verification": "Synthetic-date tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M10-P2",
+      "title": "Type-2 RLS exception for billing ops (fn_is_billing_ops) and registry entry #2",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M10-Manual-Billing-Ops-Isolation.md",
+      "startLine": 98,
+      "endLine": 171,
+      "serialStep": 54,
+      "serialTotal": 87,
+      "words": 1906,
+      "sha256": "409aa9f9f01ed492573736e2e404b815141151a21161848b9226df041f5e4b19",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "fn_is_billing_ops Type-2 RLS on subscriptions/payments/audit_logs; audit_logs billing-action filter",
+          "Source": "RM M10 §3, §8",
+          "Prompt ID": "M10-P2",
+          "Prerequisites": "M10-P1; DR-01 and DR-04 awareness",
+          "Verification": "RLS tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (current ADR-024 rules are source-backed: R-02)"
+        },
+        {
+          "Requirement": "Registry exactly two entries; dual code review on RLS PRs",
+          "Source": "RM M10 §7, §10",
+          "Prompt ID": "M10-P2",
+          "Prerequisites": "M10-P1; DR-01 and DR-04 awareness",
+          "Verification": "Document + CI",
+          "Completion evidence (to be supplied in the report)": "File + CI log",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M10-P3",
+      "title": "Admin API: POST /admin/subscriptions and PATCH /admin/payments/{id} with 2FA and audit",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M10-Manual-Billing-Ops-Isolation.md",
+      "startLine": 171,
+      "endLine": 246,
+      "serialStep": 55,
+      "serialTotal": 87,
+      "words": 1941,
+      "sha256": "c67bbbabea38f27c6212584e994dfaf6ffaf5b698351ba3399cf08546dea9c34",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "POST /admin/subscriptions and PATCH /admin/payments/{id} per §16.6b with atomic activation + audit",
+          "Source": "RM M10 §4; SQ §16.6b",
+          "Prompt ID": "M10-P3",
+          "Prerequisites": "M10-P1, M10-P2, M2-P2, M9-P1",
+          "Verification": "API + atomicity tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "2FA enforced for every ops-org membership; 403 before business logic",
+          "Source": "RM M10 §7, §8",
+          "Prompt ID": "M10-P3",
+          "Prerequisites": "M10-P1, M10-P2, M2-P2, M9-P1",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "No Service Role in /admin/* (CI)",
+          "Source": "RM M10 §7",
+          "Prompt ID": "M10-P3",
+          "Prerequisites": "M10-P1, M10-P2, M2-P2, M9-P1",
+          "Verification": "CI scan",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "24-hour pending reconciliation alert",
+          "Source": "TS §22.1",
+          "Prompt ID": "M10-P3",
+          "Prerequisites": "M10-P1, M10-P2, M2-P2, M9-P1",
+          "Verification": "Synthetic-date test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M10-P4",
+      "title": "Internal admin panel for manual subscriptions (separate from the professor app)",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M10-Manual-Billing-Ops-Isolation.md",
+      "startLine": 246,
+      "endLine": 309,
+      "serialStep": 56,
+      "serialTotal": 87,
+      "words": 1656,
+      "sha256": "0da449f477773253ca70077806fa5149f81afc658544714cf0597b01951ce3be",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Internal admin panel (separate from professor app) for manual subscriptions",
+          "Source": "RM M10 §5",
+          "Prompt ID": "M10-P4",
+          "Prerequisites": "M10-P3",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M10-G",
+      "title": "M10 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M10-Manual-Billing-Ops-Isolation.md",
+      "startLine": 309,
+      "endLine": 364,
+      "serialStep": 57,
+      "serialTotal": 87,
+      "words": 1362,
+      "sha256": "14b620553b58dac4a788ff716b4ceb11f9a9ac8df05ff5435913048efb2a6c2b",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "SA-P1",
+      "title": "Admin application security layer: authentication, requirePermission, requireAAL2, CSP, CI checks",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 36,
+      "endLine": 108,
+      "serialStep": 58,
+      "serialTotal": 87,
+      "words": 1790,
+      "sha256": "29afa546e00245b2beba9bdf291874db40798284916775017a4c831f32c2adec",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "[SA] Server-side authorization on every request; AAL2 for every write; strict CSP/host-only cookies",
+          "Source": "A33 §1.1, §4, §5; A32 §8 SA-5, SA-7, SA-11",
+          "Prompt ID": "SA-P1",
+          "Prerequisites": "M10 gate passed; DR-02 MFA mechanism; DR-06 step-up window",
+          "Verification": "Matrix + guard tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (window length: BLOCKED until DR-06)"
+        },
+        {
+          "Requirement": "[SA] CI checks 4 and 5",
+          "Source": "A32 §8",
+          "Prompt ID": "SA-P1",
+          "Prerequisites": "M10 gate passed; DR-02 MFA mechanism; DR-06 step-up window",
+          "Verification": "CI negative tests",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "SA-P2",
+      "title": "Payment-proof data model, price versions and billing table extensions",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 108,
+      "endLine": 182,
+      "serialStep": 59,
+      "serialTotal": 87,
+      "words": 2080,
+      "sha256": "7c15e2c0d60f17e27477fbda5586278fbf20715cb2689d9cdbb6051d42a075af",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "payment_proofs + plan_prices + immutable price snapshot + FX fields + attempts",
+          "Source": "A32 §4; A33 §3.1–3.2, §3.5",
+          "Prompt ID": "SA-P2",
+          "Prerequisites": "SA-P1, M10 gate, M9 gate; DR-06 price-version values",
+          "Verification": "Schema + constraint tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (price values: BLOCKED until DR-06)"
+        },
+        {
+          "Requirement": "Duplicate protection by reference and file hash at database level",
+          "Source": "A32 §4.1; A33 §3.7",
+          "Prompt ID": "SA-P2",
+          "Prerequisites": "SA-P1, M10 gate, M9 gate; DR-06 price-version values",
+          "Verification": "Constraint tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Ops cross-org read of payment_proofs",
+          "Source": "A32 §9; A33 §4, §8.3",
+          "Prompt ID": "SA-P2",
+          "Prerequisites": "SA-P1, M10 gate, M9 gate; DR-06 price-version values",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED: DR-04"
+        }
+      ]
+    },
+    {
+      "id": "SA-P3",
+      "title": "Professor submission of payment proof: POST /subscriptions/manual-requests and withdrawal",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 182,
+      "endLine": 259,
+      "serialStep": 60,
+      "serialTotal": 87,
+      "words": 2102,
+      "sha256": "3b36297141341ec82b08ca1b8be8f39d700aa834f45240d578412c6ce8c4e8c1",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "POST /subscriptions/manual-requests gated by capability, confirmed email, attempt limit, idempotency",
+          "Source": "A32 §5.3, §11 M2/M9",
+          "Prompt ID": "SA-P3",
+          "Prerequisites": "SA-P2, M3-P2, M9-P1, M2-P1",
+          "Verification": "API tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (limit values: BLOCKED until DR-06)"
+        },
+        {
+          "Requirement": "Receipt file safety: Magic Bytes, AV, re-encoding, private bucket",
+          "Source": "A32 §8 SA-9; ED §8.3",
+          "Prompt ID": "SA-P3",
+          "Prerequisites": "SA-P2, M3-P2, M9-P1, M2-P1",
+          "Verification": "File tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Withdrawal before review; resubmission creates a new attempt",
+          "Source": "A33 §3.5–3.6",
+          "Prompt ID": "SA-P3",
+          "Prerequisites": "SA-P2, M3-P2, M9-P1, M2-P1",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "No receipt content to AI/logs",
+          "Source": "A33 §3.8; A32 §8 SA-8",
+          "Prompt ID": "SA-P3",
+          "Prerequisites": "SA-P2, M3-P2, M9-P1, M2-P1",
+          "Verification": "Recorder + log scan",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "SA-P4",
+      "title": "Admin receipt review: queue, signed file link, approve/reject atomic commands",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 259,
+      "endLine": 336,
+      "serialStep": 61,
+      "serialTotal": 87,
+      "words": 2236,
+      "sha256": "9397ff28df82972a0ee64bae51139020b2c980abc75b5f2b8bf515fc5704dd84",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Atomic approval; concurrency 409; rejection ends only current attempt",
+          "Source": "A33 §3.3–3.5, §5",
+          "Prompt ID": "SA-P4",
+          "Prerequisites": "SA-P1, SA-P2, SA-P3, M10-P3; DR-04 resolution for the read path",
+          "Verification": "Concurrency/atomicity tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered at domain level"
+        },
+        {
+          "Requirement": "proof_viewed audit before ≤60s signed URL",
+          "Source": "A32 §8 SA-6, SA-9",
+          "Prompt ID": "SA-P4",
+          "Prerequisites": "SA-P1, SA-P2, SA-P3, M10-P3; DR-04 resolution for the read path",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered at domain level"
+        },
+        {
+          "Requirement": "Ops RLS read/write path for payment_proofs",
+          "Source": "A32 §9; A33 §4, §8.3",
+          "Prompt ID": "SA-P4",
+          "Prerequisites": "SA-P1, SA-P2, SA-P3, M10-P3; DR-04 resolution for the read path",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED: DR-04"
+        }
+      ]
+    },
+    {
+      "id": "SA-P5",
+      "title": "Subscriptions and payments admin: limited list and cancel/comp commands",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 336,
+      "endLine": 404,
+      "serialStep": 62,
+      "serialTotal": 87,
+      "words": 1751,
+      "sha256": "887c13d9bf511cbc979f600a9911679a5f3cd17a9544bd32fa9b87a1834d4a88",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Limited subscription/payment list; cancel per valid transition; comp with mandatory reason",
+          "Source": "A33 §1.1 item 3",
+          "Prompt ID": "SA-P5",
+          "Prerequisites": "SA-P1, SA-P2, M10-P2",
+          "Verification": "API tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "comp not counted as cash revenue",
+          "Source": "A33 §2.1",
+          "Prompt ID": "SA-P5",
+          "Prerequisites": "SA-P1, SA-P2, M10-P2",
+          "Verification": "Fixture test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "SA-P6",
+      "title": "Overview and AI-cost read model with delay states and honest accounting semantics",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 404,
+      "endLine": 473,
+      "serialStep": 63,
+      "serialTotal": 87,
+      "words": 1943,
+      "sha256": "cb953644ca45b0892b5adebc6ccda5c374cf4a76296adb66fa66ee5fe0a907e3",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "confirmed_cash_revenue_usd semantics; comp excluded",
+          "Source": "A33 §2.1",
+          "Prompt ID": "SA-P6",
+          "Prerequisites": "SA-P2, M4-P4 (which exposes the projection lag/DLQ state); DR-04 for admin_* reads",
+          "Verification": "Fixture tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "recorded_ai_cost_usd semantics; revenue-after-recorded-cost with fixed note; no 'net profit'",
+          "Source": "A33 §2.2–2.3",
+          "Prompt ID": "SA-P6",
+          "Prerequisites": "SA-P2, M4-P4 (which exposes the projection lag/DLQ state); DR-04 for admin_* reads",
+          "Verification": "Fixture + string scan",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (read path BLOCKED: DR-04)"
+        },
+        {
+          "Requirement": "last_updated_at / delayed state; no misleading zero",
+          "Source": "A33 §4",
+          "Prompt ID": "SA-P6",
+          "Prerequisites": "SA-P2, M4-P4 (which exposes the projection lag/DLQ state); DR-04 for admin_* reads",
+          "Verification": "Failure test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "SA-P7",
+      "title": "Admin P0 user interface: five screens in Arabic RTL",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 473,
+      "endLine": 540,
+      "serialStep": 64,
+      "serialTotal": 87,
+      "words": 1842,
+      "sha256": "b28d86591f3b58e9acdf3062b7f4a791895778f586cbece1404aacab20115b8f",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Admin P0 screens (overview, receipts, subscriptions/payments, AI cost totals) in Arabic RTL with required states",
+          "Source": "A33 §1.1; SP",
+          "Prompt ID": "SA-P7",
+          "Prerequisites": "SA-P1, SA-P4, SA-P5, SA-P6",
+          "Verification": "E2E + scans",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (blocked data shown as unavailable until DR-04)"
+        }
+      ]
+    },
+    {
+      "id": "SA-P8",
+      "title": "Billing-only audit view, 24-hour alert and the ADR-033 acceptance suite",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 540,
+      "endLine": 606,
+      "serialStep": 65,
+      "serialTotal": 87,
+      "words": 1931,
+      "sha256": "dd9bbc5eebf3028e0169b8aca133291e1308b0f609ea19d28987601efcdd4170",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Billing-only audit view; proof_viewed and decisions auditable",
+          "Source": "A33 §1.1 item 6, §5",
+          "Prompt ID": "SA-P8",
+          "Prerequisites": "SA-P4…SA-P7; DR-06 alert destination",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "24h unreviewed-receipt alert with last-updated",
+          "Source": "A33 §1.1 item 7",
+          "Prompt ID": "SA-P8",
+          "Prerequisites": "SA-P4…SA-P7; DR-06 alert destination",
+          "Verification": "Synthetic-age test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered (destination: BLOCKED until DR-06)"
+        },
+        {
+          "Requirement": "ADR-033 §5 acceptance tests (all)",
+          "Source": "A33 §5",
+          "Prompt ID": "SA-P8",
+          "Prerequisites": "SA-P4…SA-P7; DR-06 alert destination",
+          "Verification": "CI/E2E suite",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered; Ops-RLS-dependent tests BLOCKED until DR-04"
+        },
+        {
+          "Requirement": "[SA hook] End-to-end paid-activation cycle",
+          "Source": "A32 §11 M14",
+          "Prompt ID": "SA-P8",
+          "Prerequisites": "SA-P4…SA-P7; DR-06 alert destination",
+          "Verification": "E2E",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "SA-G",
+      "title": "Track SA completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-SA-SuperAdmin.md",
+      "startLine": 606,
+      "endLine": 662,
+      "serialStep": 66,
+      "serialTotal": 87,
+      "words": 1493,
+      "sha256": "73ab3a670b2c23cd4b982aa7f5a47ab224bda0cd49ad27aeb13033d595b18255",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M11-P1",
+      "title": "golden_dataset_items and prompt_evaluation_runs with specialty scoping and RLS",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M11-Golden-Dataset-AI-Evaluation.md",
+      "startLine": 20,
+      "endLine": 83,
+      "serialStep": 67,
+      "serialTotal": 87,
+      "words": 1453,
+      "sha256": "d664f1ffc9bd0751170daacbdc9c99e8934c1c6688e94fc6417f51814b00c708",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "golden_dataset_items and prompt_evaluation_runs with specialty_code + RLS",
+          "Source": "RM M11 §3, §7",
+          "Prompt ID": "M11-P1",
+          "Prerequisites": "M8 gate passed",
+          "Verification": "RLS + structural tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M11-P2",
+      "title": "Data-entry flow, evaluator agreement and version-freeze redirect",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M11-Golden-Dataset-AI-Evaluation.md",
+      "startLine": 83,
+      "endLine": 148,
+      "serialStep": 68,
+      "serialTotal": 87,
+      "words": 1570,
+      "sha256": "3b8012886a3b9ba645ad90f92fcdf9cbb760a47b0a442cc2adcfc6831f1521d2",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Manual data-entry flow for ≥50 reference questions; evaluator agreement ≥80%; version-freeze redirect",
+          "Source": "RM M11 §4, §8",
+          "Prompt ID": "M11-P2",
+          "Prerequisites": "M11-P1",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Mixed specialty freeze rejected",
+          "Source": "RM M11 §8",
+          "Prompt ID": "M11-P2",
+          "Prerequisites": "M11-P1",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M11-P3",
+      "title": "Source-drift check, specialty-scoped promotion rule and baseline evaluation run",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M11-Golden-Dataset-AI-Evaluation.md",
+      "startLine": 148,
+      "endLine": 214,
+      "serialStep": 69,
+      "serialTotal": 87,
+      "words": 1740,
+      "sha256": "9ec6bdffdb47f23b1b8169ed00cbabf12d5b31480b754c1762a40427bc883d10",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Source-drift check reclassifies validated→draft",
+          "Source": "RM M11 §4, §8",
+          "Prompt ID": "M11-P3",
+          "Prerequisites": "M11-P2; M4-P4 (Gateway usage recording); calibration decisions per DR-02",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Promotion rule bound to one specialty_code; contract test",
+          "Source": "RM M11 §4, §8; ADR-029",
+          "Prompt ID": "M11-P3",
+          "Prerequisites": "M11-P2; M4-P4 (Gateway usage recording); calibration decisions per DR-02",
+          "Verification": "Contract test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by Roadmap M11 and current source set (R-02)"
+        },
+        {
+          "Requirement": "First baseline prompt_evaluation_run",
+          "Source": "RM M11 §6, §10",
+          "Prompt ID": "M11-P3",
+          "Prerequisites": "M11-P2; M4-P4 (Gateway usage recording); calibration decisions per DR-02",
+          "Verification": "Run record",
+          "Completion evidence (to be supplied in the report)": "Stored row",
+          "Status": "Covered if ≥50 items exist, else documented decision"
+        }
+      ]
+    },
+    {
+      "id": "M11-G",
+      "title": "M11 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M11-Golden-Dataset-AI-Evaluation.md",
+      "startLine": 214,
+      "endLine": 263,
+      "serialStep": 70,
+      "serialTotal": 87,
+      "words": 997,
+      "sha256": "4deaa59376c7ffcee23be65c228e2b44902e08b5a3100e8e1e24270fa42686a8",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M12-P1",
+      "title": "Sentry across environments and the Audit, Usage, Business dashboards",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M12-Observability-Resilience.md",
+      "startLine": 24,
+      "endLine": 93,
+      "serialStep": 71,
+      "serialTotal": 87,
+      "words": 1841,
+      "sha256": "ddccf6723812479541d5882a2bff97ec55910428d1071cc71c25b29080c0dfee",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Sentry wired across all environments",
+          "Source": "RM M12 §4, §8",
+          "Prompt ID": "M12-P1",
+          "Prerequisites": "M10 gate, SA gate, PL-1",
+          "Verification": "Test exception",
+          "Completion evidence (to be supplied in the report)": "Sentry event",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Audit, Usage, Business dashboards; separate Engine-signal-failure view",
+          "Source": "RM M12 §4; ED §20",
+          "Prompt ID": "M12-P1",
+          "Prerequisites": "M10 gate, SA gate, PL-1",
+          "Verification": "Dashboard checks",
+          "Completion evidence (to be supplied in the report)": "Screens",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[ADR-031] edit-analysis pipeline monitoring",
+          "Source": "RM M12 §4",
+          "Prompt ID": "M12-P1",
+          "Prerequisites": "M10 gate, SA gate, PL-1",
+          "Verification": "Dashboard check",
+          "Completion evidence (to be supplied in the report)": "Screens",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[SA hook] dashboards are the panel screens, not parallel tools",
+          "Source": "A32 §11 M12",
+          "Prompt ID": "M12-P1",
+          "Prerequisites": "M10 gate, SA gate, PL-1",
+          "Verification": "Review",
+          "Completion evidence (to be supplied in the report)": "Review notes",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "PL-4",
+      "title": "Preference metrics queries/dashboards and the Before/After dataset export script",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-PL-Preference-Learning.md",
+      "startLine": 238,
+      "endLine": 301,
+      "serialStep": 72,
+      "serialTotal": 87,
+      "words": 1588,
+      "sha256": "bf9dc9fba6d2b8766bd273b275a9c91163ba9494229bce1f3a6a395cd574a7c5",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Metrics queries/dashboards and internal Before/After export script (RLS scoped, no UI)",
+          "Source": "RM PL §3 PL-4",
+          "Prompt ID": "PL-4",
+          "Prerequisites": "PL-2, M12-P1",
+          "Verification": "Tests",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "PL-G",
+      "title": "Track PL completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/TRACKS/Track-PL-Preference-Learning.md",
+      "startLine": 301,
+      "endLine": 355,
+      "serialStep": 73,
+      "serialTotal": 87,
+      "words": 1144,
+      "sha256": "8c4b57f3944124e0c1cc139049927039dd63c09ec9833d5d6ad71ba7d5b83b69",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M12-P2",
+      "title": "Redis failure-mode classification and circuit breaker",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M12-Observability-Resilience.md",
+      "startLine": 93,
+      "endLine": 155,
+      "serialStep": 74,
+      "serialTotal": 87,
+      "words": 1386,
+      "sha256": "8b30ed4e0829b3b7b168147b87ba220acdaecc772093dc69807125dd33d734f9",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Redis failure-mode classification (4 classes) + circuit breaker",
+          "Source": "RM M12 §4, §7, §8",
+          "Prompt ID": "M12-P2",
+          "Prerequisites": "M12-P1; Upstash Redis provisioned (M0)",
+          "Verification": "Outage simulation",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered by current source set (R-02); circuit-breaker N remains owner-configurable under DR-02"
+        },
+        {
+          "Requirement": "usage_limits reserve/confirm independent of Redis",
+          "Source": "RM M12 §4",
+          "Prompt ID": "M12-P2",
+          "Prerequisites": "M12-P1; Upstash Redis provisioned (M0)",
+          "Verification": "Static + outage test",
+          "Completion evidence (to be supplied in the report)": "Check output",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M12-P3",
+      "title": "[SA hook] Panel data-delay states and classifier-outage resilience check",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M12-Observability-Resilience.md",
+      "startLine": 155,
+      "endLine": 216,
+      "serialStep": 75,
+      "serialTotal": 87,
+      "words": 1326,
+      "sha256": "326bd9746730ef3c75771322d0d4307b0205012b577530ad378b7e893626c383",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "[ADR-031] classifier/provider outage: question stays approved, observation failed, later re-run succeeds",
+          "Source": "RM M12 §8",
+          "Prompt ID": "M12-P3",
+          "Prerequisites": "M12-P1, M4-P4, PL-2 (the classifier exists)",
+          "Verification": "Outage test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "[SA hook] projection lag/DLQ visible; alert destination",
+          "Source": "A33 §4; A33 §6",
+          "Prompt ID": "M12-P3",
+          "Prerequisites": "M12-P1, M4-P4, PL-2 (the classifier exists)",
+          "Verification": "Test",
+          "Completion evidence (to be supplied in the report)": "Test output",
+          "Status": "Covered; alert destination BLOCKED: DR-06"
+        }
+      ]
+    },
+    {
+      "id": "M12-G",
+      "title": "M12 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M12-Observability-Resilience.md",
+      "startLine": 216,
+      "endLine": 266,
+      "serialStep": 76,
+      "serialTotal": 87,
+      "words": 1004,
+      "sha256": "7a458936a2e94a538d6add2f88fa11fb2a4e3a3cc419ba7c68cba2d12d0747c8",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M13-P1",
+      "title": "Backup verification and a measured restore drill",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M13-Disaster-Recovery-Rollback.md",
+      "startLine": 17,
+      "endLine": 76,
+      "serialStep": 77,
+      "serialTotal": 87,
+      "words": 1003,
+      "sha256": "7cb43138c9696cc8f3ef432db7297f823071fb833e97c1d95edd2ebb50a9a4d3",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Backup verification + one full restore drill on scratch project; RPO ≤24h, RTO ≤4h",
+          "Source": "RM M13 §8, §10; ADR-015",
+          "Prompt ID": "M13-P1",
+          "Prerequisites": "M12 gate passed",
+          "Verification": "Drill",
+          "Completion evidence (to be supplied in the report)": "DR-DRILL.md",
+          "Status": "Covered (requires owner access)"
+        }
+      ]
+    },
+    {
+      "id": "M13-P2",
+      "title": "Three rollback paths demonstrated on Staging",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M13-Disaster-Recovery-Rollback.md",
+      "startLine": 76,
+      "endLine": 135,
+      "serialStep": 78,
+      "serialTotal": 87,
+      "words": 1009,
+      "sha256": "137fa7e66bbfcbfbfc295a319aff836961802da984a4527998e6307e314a74c7",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Three rollback paths (app, migration, canary prompt) demonstrated on Staging",
+          "Source": "RM M13 §8; RB §32.9",
+          "Prompt ID": "M13-P2",
+          "Prerequisites": "M13-P1, M11",
+          "Verification": "Drills",
+          "Completion evidence (to be supplied in the report)": "ROLLBACK-DRILLS.md",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M13-P3",
+      "title": "ADR-016 forward-only migration policy documentation and enforcement check",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M13-Disaster-Recovery-Rollback.md",
+      "startLine": 135,
+      "endLine": 190,
+      "serialStep": 79,
+      "serialTotal": 87,
+      "words": 874,
+      "sha256": "1b298a583fc22565962de9d07a4d82ca94ac620a954d683de1ab89452ff279e6",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "No automatic Down-Migration assumed; forward-only policy documented",
+          "Source": "RM M13 §8; ADR-016",
+          "Prompt ID": "M13-P3",
+          "Prerequisites": "M13-P2",
+          "Verification": "CI check",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M13-G",
+      "title": "M13 completion gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M13-Disaster-Recovery-Rollback.md",
+      "startLine": 190,
+      "endLine": 237,
+      "serialStep": 80,
+      "serialTotal": 87,
+      "words": 614,
+      "sha256": "2055927c7cf56775ef5e137ab396b9732d93aff7eac0fd8281af7f900d39b560",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "XR-2",
+      "title": "Cross-milestone integration and regression before go-live (M9–M13, Track PL, Track SA)",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/INTEGRATION/XR-2-Pre-Go-Live-Regression.md",
+      "startLine": 5,
+      "endLine": 76,
+      "serialStep": 81,
+      "serialTotal": 87,
+      "words": 1788,
+      "sha256": "21ab11af45d901f6bdd23ed1804fb82fc076c55984e836106eed3f6264d30edd",
+      "type": "gate",
+      "requirementCoverage": []
+    },
+    {
+      "id": "M14-P1",
+      "title": "Full consolidated test table and CI gate on Staging",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 24,
+      "endLine": 90,
+      "serialStep": 82,
+      "serialTotal": 87,
+      "words": 1700,
+      "sha256": "d751d21cc1358f72827444ef20c6340712b511caee4ac241812948dace4429b2",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Run the full consolidated test table end to end on Staging",
+          "Source": "RM M14 §8",
+          "Prompt ID": "M14-P1",
+          "Prerequisites": "M13 gate, PL gate, SA gate",
+          "Verification": "Evidence table",
+          "Completion evidence (to be supplied in the report)": "GO-LIVE-EVIDENCE.md",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Full CI gate green (incl. both registry exceptions; Chaos deferred)",
+          "Source": "RM M14 §7",
+          "Prompt ID": "M14-P1",
+          "Prerequisites": "M13 gate, PL gate, SA gate",
+          "Verification": "CI run",
+          "Completion evidence (to be supplied in the report)": "CI log",
+          "Status": "Covered"
+        },
+        {
+          "Requirement": "Webhook tests",
+          "Source": "RM M14 §7",
+          "Prompt ID": "M14-P1",
+          "Prerequisites": "M13 gate, PL gate, SA gate",
+          "Verification": "—",
+          "Completion evidence (to be supplied in the report)": "—",
+          "Status": "BLOCKED/N-A: DR-09"
+        },
+        {
+          "Requirement": "Blocker-closure tests (§36)",
+          "Source": "RM M14 §2; TS closing note",
+          "Prompt ID": "M14-P1",
+          "Prerequisites": "M13 gate, PL gate, SA gate",
+          "Verification": "Ten-category run",
+          "Completion evidence (to be supplied in the report)": "Evidence rows",
+          "Status": "Covered; authoritative list BLOCKED: DR-10"
+        }
+      ]
+    },
+    {
+      "id": "M14-P2",
+      "title": "Preference Learning §22.11 suite and isolation verification",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 90,
+      "endLine": 148,
+      "serialStep": 83,
+      "serialTotal": 87,
+      "words": 1226,
+      "sha256": "a5906c31a2144e867db7aecb2553cf88ebdc42abd0c890f55f6ecc4f2cb6d1d5",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "§22.11 suite on Staging; isolation of preference tables; registry unchanged",
+          "Source": "RM M14 §8",
+          "Prompt ID": "M14-P2",
+          "Prerequisites": "M14-P1, PL gate",
+          "Verification": "Suite run",
+          "Completion evidence (to be supplied in the report)": "Evidence rows",
+          "Status": "Covered"
+        }
+      ]
+    },
+    {
+      "id": "M14-P3",
+      "title": "Staging onboarding flow with the first collaborating professor",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 148,
+      "endLine": 207,
+      "serialStep": 84,
+      "serialTotal": 87,
+      "words": 1009,
+      "sha256": "72d788f85b1969498aa6c1c2b633fb960ca030e86f3f50bf9f234eb1f5d23d16",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "Onboarding flow executed once on Staging with the real professor",
+          "Source": "RM M14 §8; RB §32.6",
+          "Prompt ID": "M14-P3",
+          "Prerequisites": "M14-P1, M14-P2",
+          "Verification": "Session record",
+          "Completion evidence (to be supplied in the report)": "Evidence",
+          "Status": "Covered (human step)"
+        }
+      ]
+    },
+    {
+      "id": "M14-P4",
+      "title": "Pre-production readiness: break-glass procedure, payment configuration and alert drill",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 207,
+      "endLine": 268,
+      "serialStep": 85,
+      "serialTotal": 87,
+      "words": 1391,
+      "sha256": "ba474fc537f051add2f0143130331bedae0b1bbbdce0757a37bf02705b3d91c0",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "[SA hook] Break-glass procedure before M14",
+          "Source": "A32 §12 O7",
+          "Prompt ID": "M14-P4",
+          "Prerequisites": "M14-P1, SA gate; owner resolutions DR-06, DR-07",
+          "Verification": "Drill",
+          "Completion evidence (to be supplied in the report)": "Evidence",
+          "Status": "BLOCKED until DR-07"
+        },
+        {
+          "Requirement": "[SA hook] Payment configuration values fixed before real payments",
+          "Source": "A33 §6",
+          "Prompt ID": "M14-P4",
+          "Prerequisites": "M14-P1, SA gate; owner resolutions DR-06, DR-07",
+          "Verification": "Config check",
+          "Completion evidence (to be supplied in the report)": "Config listing",
+          "Status": "BLOCKED until DR-06"
+        },
+        {
+          "Requirement": "[SA hook] End-to-end paid-activation cycle and 24h alert drill",
+          "Source": "A32 §11 M14; A33 §5",
+          "Prompt ID": "M14-P4",
+          "Prerequisites": "M14-P1, SA gate; owner resolutions DR-06, DR-07",
+          "Verification": "Cycle + drill",
+          "Completion evidence (to be supplied in the report)": "Evidence",
+          "Status": "Covered (depends on SA track)"
+        }
+      ]
+    },
+    {
+      "id": "M14-P5",
+      "title": "Production first-professor run and final Go-Live Gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 268,
+      "endLine": 331,
+      "serialStep": 86,
+      "serialTotal": 87,
+      "words": 1228,
+      "sha256": "ddc5212248ee28d58c40d8eee79e077b8e9ccbc20ac1367d8f57da5efb8d8b07",
+      "type": "implementation",
+      "requirementCoverage": [
+        {
+          "Requirement": "First real professor completes full flow on Production; Go-Live Gate green",
+          "Source": "RM M14 §10; RB §32.10",
+          "Prompt ID": "M14-P5",
+          "Prerequisites": "M14-P1…M14-P4 all green; owner authorization",
+          "Verification": "Production run",
+          "Completion evidence (to be supplied in the report)": "Evidence + table",
+          "Status": "Covered (human step; depends on all prior gates)"
+        }
+      ]
+    },
+    {
+      "id": "M14-G",
+      "title": "M14 final MVP acceptance gate",
+      "source": "DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/MILESTONES/M14-Go-Live-Readiness.md",
+      "startLine": 331,
+      "endLine": 387,
+      "serialStep": 87,
+      "serialTotal": 87,
+      "words": 1211,
+      "sha256": "f52c083bf62308764e21deba2d52fbd238d7e05909ae9da115081b1975d18974",
+      "type": "gate",
+      "requirementCoverage": []
+    }
+  ]
+}
