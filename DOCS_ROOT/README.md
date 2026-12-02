@@ -23,6 +23,7 @@
 - **تكتب اختباراً؟** → [`02-TESTING/Testing-Strategy.md`](02-TESTING/Testing-Strategy.md)
 - **تبني ميزة؟** → [`03-PRODUCT/MVP-Roadmap.md`](03-PRODUCT/MVP-Roadmap.md)
 - **تصمّم واجهة الأستاذ؟** → [`04-DESIGN/Professor-Workspace-UI-Spec.md`](04-DESIGN/Professor-Workspace-UI-Spec.md) ثم [`Professor-Workspace-Prototype-Brief.md`](04-DESIGN/Professor-Workspace-Prototype-Brief.md).
+- **تراجع نظام التصميم المقترح لواجهة الأستاذ؟** → [`04-DESIGN/Axiom-Design-System-Proposal.md`](04-DESIGN/Axiom-Design-System-Proposal.md) (مقترح مساند؛ لا يستبدل مواصفة الواجهة ولا يعتمد خيارات التنفيذ).
 - **تصمّم نموذج SuperAdmin؟** → [`04-DESIGN/UI-Prototype-Brief.md`](04-DESIGN/UI-Prototype-Brief.md) و[`SuperAdmin-Panel-Spec.md`](04-DESIGN/SuperAdmin-Panel-Spec.md).
 - **تصمّم لوحة الإدارة؟** → [`04-DESIGN/SuperAdmin-Panel-Spec.md`](04-DESIGN/SuperAdmin-Panel-Spec.md)، ثم راجع [`ADR-032`](00-CORE/appendices/ADR-032-SuperAdmin-Panel.md) و[`ADR-033`](00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md)
 - **تبحث عن مصطلح؟** → [`05-GLOSSARY/Terminology.md`](05-GLOSSARY/Terminology.md)
