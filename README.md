@@ -1,20 +1,27 @@
 <div align="center">
 
-# AXIOM
+<h1>AXIOM</h1>
 
-### Evidence-grounded academic exam authoring
+<h3>Evidence-grounded academic exam authoring</h3>
 
-**Turn course material into reviewable, source-traceable exam questions — with the professor in control.**
+<p><strong>Turn course material into reviewable, source-traceable exam questions — with the professor in control.</strong></p>
 
-[![Project](https://img.shields.io/badge/project-Axiom-172554?style=for-the-badge)](#axiom)
-[![Workspace](https://img.shields.io/badge/repository-engineering%20workspace-334155?style=for-the-badge)](#about-this-repository)
-[![Stage](https://img.shields.io/badge/stage-pre--implementation-d97706?style=for-the-badge)](#current-project-state)
-[![Architecture](https://img.shields.io/badge/architecture-modular%20monolith-2563eb?style=for-the-badge)](#architecture-at-a-glance)
-[![Languages](https://img.shields.io/badge/product%20ui-English%20%2B%20Arabic-0f766e?style=for-the-badge)](#product-principles)
+<p>
+  <a href="#axiom"><img src="https://img.shields.io/badge/project-Axiom-172554?style=for-the-badge" alt="Project: Axiom"></a>
+  <a href="#repository-map"><img src="https://img.shields.io/badge/repository-engineering%20workspace-334155?style=for-the-badge" alt="Engineering workspace"></a>
+  <a href="#current-project-state"><img src="https://img.shields.io/badge/stage-pre--implementation-d97706?style=for-the-badge" alt="Pre-implementation"></a>
+  <a href="#architecture-at-a-glance"><img src="https://img.shields.io/badge/architecture-modular%20monolith-2563eb?style=for-the-badge" alt="Modular monolith"></a>
+  <a href="#mvp-boundaries"><img src="https://img.shields.io/badge/product%20ui-English%20%2B%20Arabic-0f766e?style=for-the-badge" alt="English and Arabic UI"></a>
+</p>
 
-**A carefully governed engineering workspace for building a trustworthy AI-assisted academic product.**
+<p><strong>A carefully governed engineering workspace for building a trustworthy AI-assisted academic product.</strong></p>
 
-[Start here](START-HERE-AR.md) · [Engineering baseline](DOCS_ROOT/00-CORE/Engineering-Document-v5.md) · [Documentation map](DOCS_ROOT/README.md) · [Execution plan](DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/README.md)
+<p>
+  <a href="START-HERE-AR.md">Start here</a> ·
+  <a href="DOCS_ROOT/00-CORE/Engineering-Document-v5.md">Engineering baseline</a> ·
+  <a href="DOCS_ROOT/README.md">Documentation map</a> ·
+  <a href="DOCS_ROOT/03-PRODUCT/IMPLEMENTATION/README.md">Execution plan</a>
+</p>
 
 </div>
 
@@ -415,6 +422,7 @@ Axiom handles academic material and potentially sensitive institutional informat
 | Accepted architecture decisions | [ADR Index](DOCS_ROOT/00-CORE/ADR-INDEX.md) |
 | Decision history and ownership | [Owner Decisions](DOCS_ROOT/_meta/OWNER-DECISIONS.md) |
 | UX and professor workflow | [Professor Workspace UI Spec](DOCS_ROOT/04-DESIGN/Professor-Workspace-UI-Spec.md) and [ADR-034](DOCS_ROOT/00-CORE/appendices/ADR-034-Professor-Workspace-and-Exam-Lifecycle.md) |
+| Design-system proposal | [Axiom Design System Proposal](DOCS_ROOT/04-DESIGN/Axiom-Design-System-Proposal.md) — supporting proposal, not an implementation authorization |
 | SuperAdmin boundaries | [ADR-032](DOCS_ROOT/00-CORE/appendices/ADR-032-SuperAdmin-Panel.md) and [ADR-033](DOCS_ROOT/00-CORE/appendices/ADR-033-SuperAdmin-MVP-Scope-and-Accounting.md) |
 | Upload and evidence rules | [ADR-036](DOCS_ROOT/00-CORE/appendices/ADR-036-Upload-Ingress-and-Scanning.md), [ADR-037](DOCS_ROOT/00-CORE/appendices/ADR-037-Material-Formats-and-Extraction.md), [ADR-038](DOCS_ROOT/00-CORE/appendices/ADR-038-Requested-Scope-Coverage-Gate.md), and [ADR-039](DOCS_ROOT/00-CORE/appendices/ADR-039-Evidence-Quality-and-Eligibility.md) |
 | Generation recovery and quota | [ADR-040](DOCS_ROOT/00-CORE/appendices/ADR-040-Generation-Partial-Success-and-Recovery.md) and [ADR-041](DOCS_ROOT/00-CORE/appendices/ADR-041-Per-Question-Quota-Settlement.md) |
@@ -426,10 +434,9 @@ Axiom handles academic material and potentially sensitive institutional informat
 
 <div align="center">
 
-**Axiom is being engineered around a simple standard: every generated question should be reviewable, every source should be traceable, and every important system claim should be verifiable.**
+<p><strong>Axiom is being engineered around a simple standard: every generated question should be reviewable, every source should be traceable, and every important system claim should be verifiable.</strong></p>
 
-<sub>Engineering workspace · Documentation and implementation controls · Application implementation not yet started in this snapshot</sub>
+<p><sub>Engineering workspace · Documentation and implementation controls · Application implementation not yet started in this snapshot</sub></p>
 
 </div>
-#   a x i o m - e n g i n e e r i n g  
- 
+#
